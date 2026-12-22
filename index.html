@@ -65,7 +65,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
     <path d="M0 225 C 300 195, 560 215, 820 220 S 1240 200, 1440 212 V260 H0Z" fill="#0f4c45"/>
   </svg>
   <div class="wrap">
-    <nav class="nav"><div class="logo">Libre <b>à</b></div><div><a href="#machine">La machine</a><a href="#profils">Les profils</a><a href="#plan">Le plan</a></div></nav>
+    <nav class="nav"><div class="logo">Libre <b>à</b></div><div><a href="#machine">La machine</a><a href="#profils">Les profils</a><a href="#plan">Le défi</a></div></nav>
     <div class="hc">
       <h1>Libre à quel âge&nbsp;?</h1>
       <p class="sub">L'âge de la retraite, c'est l'État qui le fixe. L'âge où vous pourriez choisir d'arrêter, c'est vous. Trois chiffres, un curseur. Plus vous épargnez, plus le soleil se lève tôt sur votre liberté.</p>
@@ -160,18 +160,25 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 .prof{padding:72px 0}
 .prof h2{font-size:clamp(28px,4.2vw,48px)}
 .pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.pf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.pf.mid{border:3px solid var(--sun)}
-.pf h3{font-size:22px;margin:0}
-.dn{width:120px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:4px auto}
-.dn span{width:64%;aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 18px Unbounded}
-.mix{display:flex;justify-content:center;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.mix i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
-.kv b{font-family:Unbounded;font-size:16px;text-align:right}
-.kv .bad{color:var(--red)}
-.big2{font:800 clamp(26px,3vw,34px) Unbounded;color:var(--sun);line-height:1}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;position:relative}
+.pf.mid{border:3px solid var(--sun);box-shadow:0 18px 50px -24px rgba(255,106,43,.55)}
+.pf .tag{position:absolute;top:-13px;left:24px;background:var(--sun);color:#fff;font:700 12px Inter;padding:5px 12px;border-radius:999px}
+.pf h3{font-size:24px;margin:0}
+.pf .sub{font-size:14px;color:var(--mute);margin:-10px 0 0}
+.pbar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin:0;max-width:none;justify-content:flex-start;flex-wrap:nowrap}
+.pbar i{display:block;height:100%}
+.mix{display:flex;gap:4px 12px;font-size:12px;color:var(--mute);flex-wrap:wrap;margin-top:-6px}
+.mix i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.big2{font:800 clamp(34px,3.6vw,44px) Unbounded;color:var(--sun);line-height:1}
 .pf p{margin:0;font-size:14px;color:var(--mute)}
+.gain{display:inline-block;background:light-dark(#fff1d6,#3a3216);color:light-dark(#7a4d00,#ffc94a);font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;margin-top:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo div{background:light-dark(#fbf6ee,#14302c);border-radius:16px;padding:12px}
+.duo b{display:block;font:800 20px Unbounded}
+.duo span{font-size:12px;color:var(--mute)}
+.duo .bad b{color:var(--red)}
+.more{margin-top:22px;font-size:13px;color:var(--mute)}
+.more summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:15px;min-height:44px;display:flex;align-items:center}
 .hzw{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;font-weight:600}
 .seg{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .seg button{font:700 15px Inter;border:0;background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
@@ -188,14 +195,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 @media(max-width:900px){.pc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="prof" id="profils"><div class="wrap">
-  <h2>Prudent, équilibré ou dynamique : ce que chaque profil a vécu</h2>
-  <p style="color:var(--mute);max-width:46em;margin:0">Trois façons de répartir son épargne entre Livret A, obligations allemandes, actions monde, actions américaines et un peu de crypto, et ce qu'elles ont donné ces 10 dernières années. Le rendement d'un côté, la pire chute de l'autre : à vous de voir ce que vous êtes prêt à supporter. Montant et durée : ceux de la machine juste au-dessus.</p>
-  <div class="hzw"><span>Rendements des</span><div class="seg" id="hz"><button type="button" data-h="5" aria-pressed="false">5 ans</button><button type="button" data-h="10" aria-pressed="true">10 ans</button><button type="button" data-h="20" aria-pressed="false">20 ans</button></div><span>dernières années</span></div>
-  <div class="hzn" id="hzn"></div>
-  <p id="asof" style="font-size:13px;color:var(--mute);margin:8px 0 0">Données au 21/12/2026</p>
+  <h2>Trois façons d'épargner. À vous de choisir votre soleil.</h2>
+  <p style="color:var(--mute);max-width:40em;margin:0;font-size:18px">Ce que chaque profil a vraiment rapporté, et ce qu'il a fallu encaisser dans les mauvaises années.</p>
+  <div class="hzw"><span>Sur les</span><div class="seg" id="hz"><button type="button" data-h="5" aria-pressed="false">5 ans</button><button type="button" data-h="10" aria-pressed="true">10 ans</button><button type="button" data-h="20" aria-pressed="false">20 ans</button></div><span>dernières années</span></div>
   <div class="pc" id="pc"></div>
-  <p style="font-size:13px;color:var(--mute);margin-top:16px">Performances annualisées en euros, jusqu'au dernier cours connu, recalculées automatiquement. Actions US : ETF SPY, actions monde : ETF URTH, dividendes réinvestis et frais de l'ETF déduits, convertis en euros au taux de fin de mois. Sur 20 ans, actions monde : indice MSCI World à fin 2025, l'ETF étant trop récent. Bitcoin : clôtures de fin d'année 2016 et 2021 jusqu'au dernier cours en euros. Livret A : moyenne des taux annuels, année en cours incluse. Obligations d'État : saisie datée du 31/12/2025, en attente d'une source automatique. Leur rendement passé est faible parce que les taux sont remontés de près de 0 % à environ 3 % : cette hausse a fait baisser le prix des anciennes obligations. Pour l'avenir, le taux à l'achat aujourd'hui (Bund 10 ans : 3,1 % au 11/12/2026) est un meilleur repère que la performance passée. Rendement d'un profil : moyenne pondérée, approximative. Pire chute estimée si une crise comme 2008 frappait les actions (-40 %) en même temps qu'un krach crypto comme 2018 (-73 %). Indices et grandes classes d'actifs uniquement, aucun produit précis. Le choix du profil vous appartient.</p>
-  <div class="mk"><h3>La taille des marchés, pour garder les pieds sur terre</h3><p style="color:var(--mute);margin:0 0 8px;font-size:15px">Les cryptomonnaies pèsent environ 60 fois moins que les actions mondiales. Une petite part suffit à faire bouger un portefeuille, dans un sens comme dans l'autre.</p><div id="mk"></div><p style="font-size:13px;color:var(--mute);margin:8px 0 0">Capitalisation mondiale en milliers de milliards de dollars, estimations fin 2026.</p></div>
+  <details class="more"><summary>Les chiffres en détail et comment ils sont calculés</summary>
+    <div class="hzn" id="hzn"></div>
+    <p id="asof" style="margin:10px 0 0">Données au 21/12/2026</p>
+    <p>Performances annualisées en euros, jusqu'au dernier cours connu, recalculées automatiquement. Actions US : ETF SPY, actions monde : ETF URTH, dividendes réinvestis et frais de l'ETF déduits, convertis en euros au taux de fin de mois. Sur 20 ans, actions monde : indice MSCI World à fin 2025, l'ETF étant trop récent. Bitcoin : clôtures de fin d'année 2016 et 2021 jusqu'au dernier cours en euros. Livret A : moyenne des taux annuels, année en cours incluse. Obligations d'État : saisie datée du 31/12/2025, en attente d'une source automatique. Leur rendement passé est faible parce que les taux sont remontés de près de 0 % à environ 3 % : cette hausse a fait baisser le prix des anciennes obligations. Pour l'avenir, le taux à l'achat aujourd'hui (Bund 10 ans : 3,1 % au 11/12/2026) est un meilleur repère que la performance passée. Rendement d'un profil : moyenne pondérée, approximative. Pire chute estimée si une crise comme 2008 frappait les actions (-40 %) en même temps qu'un krach crypto comme 2018 (-73 %). Indices et grandes classes d'actifs uniquement, aucun produit précis. Le choix du profil vous appartient.</p>
+    <div class="mk"><h3>La taille des marchés, pour garder les pieds sur terre</h3><p style="color:var(--mute);margin:0 0 8px;font-size:15px">Les cryptomonnaies pèsent environ 60 fois moins que les actions mondiales. Une petite part suffit à faire bouger un portefeuille, dans un sens comme dans l'autre.</p><div id="mk"></div><p style="font-size:13px;color:var(--mute);margin:8px 0 0">Capitalisation mondiale en milliers de milliards de dollars, estimations fin 2026.</p></div>
+  </details>
 </div></section>
 
 <style>
@@ -218,24 +227,47 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 .mail button{font:700 16px Inter;background:var(--gold);color:var(--deep);border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer}
 .mail label{flex-basis:100%;font-size:13px;opacity:.85;display:flex;gap:8px;align-items:flex-start}
 @media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.plan{background:linear-gradient(160deg,#ff6a2b 0%,#ff8a3d 45%,#ffc94a 100%)}
+.kick{font:700 14px Inter;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;opacity:.9}
+.steps b{font-size:17px}
+.steps li{font-size:15px}
+.offer{box-shadow:0 30px 80px -30px rgba(10,47,43,.8)}
+.cert{background:linear-gradient(135deg,#ffc94a,#ff8a3d);color:var(--deep);border-radius:20px;padding:18px 20px;transform:rotate(-1.5deg)}
+.cert span{font:700 12px Inter;text-transform:uppercase;letter-spacing:.1em}
+.cert b{display:block;font:800 19px Unbounded;line-height:1.25;margin:6px 0}
+.cert small{font-size:13px;font-weight:600}
+.alt{margin:8px 0 0;font-size:14px;opacity:.85}
+.offer ul.ok{list-style:none;padding:0}
+.offer ul.ok li{padding-left:28px;position:relative;margin:9px 0}
+.offer ul.ok li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--deep);font-weight:800;font-size:12px;display:grid;place-items:center}
 </style>
 <section class="plan" id="plan"><div class="wrap pg">
   <div>
-    <h2>Savoir, c'est bien. Le faire ce soir, c'est mieux.</h2>
-    <p style="font-size:18px;max-width:32em">De « je ne sais pas par où commencer » à « mon épargne tourne toute seule ». Sans jargon, sans banquier, sans produit à vous vendre.</p>
+    <p class="kick">Le défi Libre à</p>
+    <h2>30 jours pour faire lever votre soleil.</h2>
+    <p style="font-size:19px;max-width:30em">Une action de 5 minutes par jour. Au bout d'un mois, votre épargne tourne toute seule et vous savez à quel âge vous pourrez souffler.</p>
     <ol class="steps">
-      <li><div><b>Votre plan sur une page</b>Par quoi commencer, dans quel ordre, combien par mois.</div></li>
-      <li><div><b>Le pas à pas, écran par écran</b>Ouvrir vous-même la bonne enveloppe et programmer votre virement.</div></li>
-      <li><div><b>Votre âge de liberté, suivi chaque mois</b>Où vous en êtes, et combien d'années vous avez gagnées.</div></li>
+      <li><div><b>Semaine 1 · Y voir clair</b>Votre point de départ, vos dépenses, votre montant. Même 30 € par mois.</div></li>
+      <li><div><b>Semaine 2 · Se protéger</b>Votre épargne de sécurité, pour ne jamais tout casser au premier imprévu.</div></li>
+      <li><div><b>Semaine 3 · Se lancer</b>PEA, assurance-vie ou PER expliqués simplement. Au jour 15, votre virement automatique est en place.</div></li>
+      <li><div><b>Semaine 4 · Tenir</b>Quoi faire quand les marchés chutent, les erreurs à éviter, votre plan sur une page.</div></li>
     </ol>
   </div>
   <div class="offer">
-    <h3 style="font-size:22px">Le plan Libre à</h3>
-    <div class="price">10 €<small> une seule fois</small></div>
-    <ul><li>Plan personnel en une page</li><li>Guide pour se lancer en une soirée</li><li>Les réponses aux questions qu'on n'ose pas poser</li><li>Satisfait ou remboursé</li></ul>
-    <button class="buy" type="button" id="buy">Je veux mon plan</button>
+    <div class="cert"><span>Jour 30</span><b>« J'ai gagné 1 an et 6 mois de liberté »</b><small>Votre certificat à partager</small></div>
+    <h3 style="font-size:22px;margin-top:22px">Le défi + le suivi mensuel</h3>
+    <div class="price">4,99 €<small> / mois</small></div>
+    <p class="alt">Moins de 17 centimes par jour · ou 49 €/an, 2 mois offerts</p>
+    <ul class="ok">
+      <li>30 actions guidées, une par jour, par e-mail</li>
+      <li>Votre âge de liberté recalculé à chaque étape</li>
+      <li>Un point chaque mois pour garder le cap</li>
+      <li>Aucun produit à vous vendre, aucune commission</li>
+      <li>Sans engagement, résiliable en un clic</li>
+    </ul>
+    <button class="buy" type="button" id="buy">Je relève le défi</button>
     <div class="msg" id="msg" aria-live="polite"></div>
-    <form class="mail" id="mail"><input id="em" type="email" placeholder="votre@email.fr" aria-label="Votre e-mail"><button type="submit">Prévenez-moi</button><label><input id="ok" type="checkbox"> J'accepte de recevoir un e-mail à l'ouverture du plan. Désinscription en un clic.</label></form>
+    <form class="mail" id="mail"><input id="em" type="email" placeholder="votre@email.fr" aria-label="Votre e-mail"><button type="submit">Prévenez-moi</button><label><input id="ok" type="checkbox"> J'accepte de recevoir un e-mail à l'ouverture du défi. Désinscription en un clic.</label></form>
   </div>
 </div></section>
 
@@ -333,7 +365,7 @@ const CL={la:{n:'Livret A',r:{5:2.21,10:1.43,20:1.65},c:'#8a9a95',d:'2026'},bund
 const fd=x=>/^\d{4}-\d{2}-\d{2}/.test(x)?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4):String(x);
 function loadData(){fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{for(const k in d.assets){const a=d.assets[k];if(!CL[k])continue;CL[k].r={5:a.r['5'],10:a.r['10'],20:a.r['20']};CL[k].d=fd(a.as_of['10'])}$('asof').textContent='Données mises à jour automatiquement · dernier cours de marché : '+fd(d.latest_market_date);profs()}).catch(()=>{})}
 const DD={la:0,bund:0,world:40,sp:40,btc:73};
-const PR=[{n:'Prudent',w:{la:40,bund:30,world:30},t:'Pour dormir tranquille : la sécurité d\'abord.'},{n:'Équilibré',w:{la:15,bund:25,world:40,sp:20},t:'Le juste milieu entre croissance et sérénité.',mid:1},{n:'Dynamique',w:{la:5,bund:10,world:45,sp:35,btc:5},t:'Pour ceux qui ont du temps et les nerfs solides.'}];
+const PR=[{n:'Prudent',w:{la:40,bund:30,world:30},t:'Pour dormir tranquille.'},{n:'Équilibré',w:{la:15,bund:25,world:40,sp:20},t:'La croissance, sans les montagnes russes.',mid:1},{n:'Dynamique',w:{la:5,bund:10,world:45,sp:35,btc:5},t:'Pour ceux qui ont du temps devant eux.'}];
 let HZ=10;
 const pct=x=>(x>0?'+':'')+x.toFixed(1).replace('.',',')+' %';
 function profs(){
@@ -342,12 +374,9 @@ function profs(){
   $('pc').innerHTML=PR.map(p=>{
     const w={...p.w};let note='';
     if(w.btc&&CL.btc.r[HZ]==null){w.world+=w.btc;delete w.btc;note='<p>Le Bitcoin n\'existait pas il y a 20 ans : sa part est comptée en actions monde.</p>'}
-    const k=Object.keys(w);let acc=0;
-    const grad=k.map(x=>{const a=acc;acc+=w[x];return `${CL[x].c} ${a}% ${acc}%`}).join(',');
+    const k=Object.keys(w);
     const r=k.reduce((t,x)=>t+w[x]/100*CL[x].r[HZ],0),dd=Math.round(k.reduce((t,x)=>t+w[x]/100*DD[x],0)),v=fv(m,y,r);
-    const eq=(w.world||0)+(w.sp||0)+(w.btc||0);
-    const cr=w.btc?`<span>Dont crypto</span><b>+${(w.btc/100*CL.btc.r[HZ]).toFixed(1).replace('.',',')} pt</b>`:'';
-    return `<div class="pf${p.mid?' mid':''}"><h3>${p.n}</h3><div class="dn" style="background:conic-gradient(${grad})"><span>${eq} %</span></div><div class="mix">${k.map(x=>`<span><i style="background:${CL[x].c}"></i>${CL[x].n} ${w[x]} %</span>`).join('')}</div><div><div class="big2">${eur(v)}</div><p>avec ${eur(m)} par mois pendant ${y} ans (${eur(paid)} versés), au rendement moyen des ${HZ} dernières années connues</p></div><div class="kv"><span>Rendement moyen sur ${HZ} ans</span><b>${r.toFixed(1).replace('.',',')} %/an</b>${cr}<span>Pire chute estimée</span><b class="bad">-${dd} %</b><span>Sur 10 000 €, au pire moment</span><b class="bad">-${eur(dd*100)}</b></div><p>${p.t}</p>${note}</div>`}).join('');
+    return `<div class="pf${p.mid?' mid':''}">${p.mid?'<span class="tag">Le juste milieu</span>':''}<h3>${p.n}</h3><p class="sub">${p.t}</p><div class="pbar">${k.map(x=>`<i style="width:${w[x]}%;background:${CL[x].c}"></i>`).join('')}</div><div class="mix">${k.map(x=>`<span><i style="background:${CL[x].c}"></i>${CL[x].n} ${w[x]} %</span>`).join('')}</div><div><p>${eur(paid)} versés deviennent</p><div class="big2">${eur(v)}</div><span class="gain">+${eur(v-paid)} gagnés</span></div><div class="duo"><div><b>${r>0?'+':''}${r.toFixed(1).replace('.',',')} %</b><span>par an en moyenne</span></div><div class="bad"><b>-${dd} %</b><span>au pire moment</span></div></div>${note}</div>`}).join('');
 }
 $('hz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;HZ=+b.dataset.h;[...$('hz').children].forEach(x=>x.setAttribute('aria-pressed',x===b));profs()});
 const MK=[['Obligations',160.7,'#5b7fa6'],['Actions',157.8,'#ff6a2b'],['Or',31.1,'#e0a800'],['Cryptomonnaies',2.7,'#f2a33a']];
@@ -357,8 +386,8 @@ document.addEventListener('input',e=>{if(e.target.closest('#f'))calc();if(e.targ
 ['f','g'].forEach(i=>$(i).addEventListener('submit',e=>e.preventDefault()));
 $('reset').addEventListener('click',()=>{$('men').value=0;calc()});
 $('cp').addEventListener('click',async()=>{const t=last?`Je pourrais être libre à ${last.a} ans${last.g>0?`, ${ym(last.g)} plus tôt grâce à mon épargne`:''}. Et vous ?`:'';try{await navigator.clipboard.writeText(t);$('cp').textContent='Copié !'}catch(e){$('cp').textContent=t}});
-$('buy').addEventListener('click',()=>{$('msg').textContent='Le plan ouvre très bientôt. Laissez votre e-mail pour être prévenu en premier.';$('mail').style.display='flex';$('em').focus()});
-$('mail').addEventListener('submit',e=>{e.preventDefault();if(!$('ok').checked){$('msg').textContent='Cochez la case pour qu\'on puisse vous prévenir.';return}$('msg').textContent='Merci, vous serez prévenu à l\'ouverture.';$('mail').reset();$('mail').style.display='none'});
+$('buy').addEventListener('click',()=>{$('msg').textContent='Le défi ouvre très bientôt. Laissez votre e-mail pour faire partie des premiers.';$('mail').style.display='flex';$('em').focus()});
+$('mail').addEventListener('submit',e=>{e.preventDefault();if(!$('ok').checked){$('msg').textContent='Cochez la case pour qu\'on puisse vous prévenir.';return}$('msg').textContent='Merci ! Vous serez prévenu dès l\'ouverture du défi.';$('mail').reset();$('mail').style.display='none'});
 calc();mach();profs();loadData();
 }
 </script>
