@@ -27,6 +27,10 @@ button{font:inherit;cursor:pointer}
 .age{font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:-.04em;margin:6px 0 0}
 .age small{font-size:.32em;font-weight:600;letter-spacing:0;opacity:.85}
 .delta{margin:10px 0 0;font-size:16px;opacity:.9}
+.def{margin:8px 0 0;font-size:14px;opacity:.75;max-width:40em}
+.hyp{background:none;border:0;color:#fff;text-decoration:underline;font-size:14px;padding:0;min-height:24px}
+.hypbox{margin-top:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 14px;font-size:14px;max-width:44em}
+.hypbox ul{margin:0;padding-left:18px}.hypbox li{margin:3px 0}
 .delta b{color:var(--acc2)}
 .stat{display:flex;gap:28px}
 .stat div{min-width:110px}
@@ -135,7 +139,7 @@ main{margin-top:-56px;position:relative;z-index:3;padding-bottom:60px}
   <div class="wrap">
     <nav class="nav"><a class="logo" href="./">Libre <b>à</b></a><div class="who"><span id="wn">Mon espace</span><i id="wi">·</i></div></nav>
     <div class="hero" aria-live="polite">
-      <div><p class="k">Âge de liberté estimé</p><div class="age num" id="age">64</div><p class="delta" id="gain">Point de départ</p></div>
+      <div><p class="k">Âge de liberté estimé</p><div class="age num" id="age">64</div><p class="delta" id="gain">Point de départ</p><p class="def">L'âge à partir duquel votre épargne, ajoutée à votre retraite, pourrait couvrir vos dépenses jusqu'à 90 ans. <button type="button" class="hyp" id="hypb" aria-expanded="false">Hypothèses du calcul</button></p><div class="hypbox" id="hyp" hidden></div></div>
       <div class="stat"><div><span>Étape</span><b class="num" id="day">1 / 30</b></div><div><span>Épargne mensuelle</span><b class="num" id="mo">0 €</b></div></div>
     </div>
     <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
@@ -163,7 +167,7 @@ main{margin-top:-56px;position:relative;z-index:3;padding-bottom:60px}
       <section class="card lock" id="month"><span class="tag">Après l'étape 30</span><h3>Le point mensuel</h3><p>Chaque mois : vos versements, votre âge de liberté mis à jour et une question expliquée.</p></section>
     </aside>
   </div>
-  <div class="demo" aria-label="Commandes de démonstration"><span>Démonstration :</span><button type="button" data-go="1">Recommencer</button><button type="button" data-go="15">Aller à l'étape 15</button><button type="button" data-go="30">Voir la fin</button></div>
+  <div class="demo" id="demo" aria-label="Commandes de démonstration"><span>Démonstration :</span><button type="button" data-go="1">Recommencer</button><button type="button" data-go="15">Aller à l'étape 15</button><button type="button" data-go="30">Voir la fin</button></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -233,6 +237,7 @@ const seg=(k,opts)=>`<div class="seg3">${opts.map(([v,n,sm])=>`<button type="but
 const days28=sel=>Array.from({length:28},(_,i)=>`<option ${+sel===i+1?'selected':''}>${i+1}</option>`).join('');
 const C5={m:100,a:30,b:40};
 const fvAt=(m,years,r=.06)=>{const n=Math.max(0,years*12),i=(1+r)**(1/12)-1;return m*((1+i)**n-1)/i};
+function rente(m){const nom=NOM[S.prof]||.04,r=(1+nom)/1.02-1;let c=+S.cap||0;for(let y=S.age;y<64;y++)c=c*(1+r)+m*12;const n=26;return c*r/(1-(1+r)**-n)/12}
 const F={
 1:()=>`<div class="fl"><label class="full">Prénom (facultatif)<input type="text" data-k="name" value="${esc(S.name)}" autocomplete="given-name"></label>${num('age','Âge')}${num('rev','Revenu net mensuel (€)')}${num('cap','Épargne actuelle (€)')}</div>`,
 2:()=>`<div class="fl">${num('dep','Dépenses du mois dernier (€)','ex. 2 100')}</div>`,
@@ -268,13 +273,13 @@ const R={
 1:()=>`Sans épargne supplémentaire, votre âge de liberté est estimé à <b>${yam(freeAge(0))}</b>. C'est votre référence.`,
 2:()=>S.dep?(S.rev-S.dep>0?`Après vos dépenses, il reste <b>${eur(S.rev-S.dep)}</b> par mois.`:`Vos dépenses dépassent votre revenu. La priorité est de rééquilibrer le budget.`):'',
 3:()=>cutsTotal()?`Économies identifiées : <b>${eur(cutsTotal())} par mois</b>, soit ${eur(cutsTotal()*12)} par an.`:'',
-4:()=>{const a=freeAge(men()),g=freeAge(0)-a;return men()?(g>0?`Avec ${eur(men())} par mois : âge de liberté estimé à <b>${yam(a)}</b>, soit <b>${ym(g)}</b> plus tôt.`:`Avec ${eur(men())} par mois, l'effet porte sur le niveau de vie à la retraite plutôt que sur l'âge.`):''},
+4:()=>{const a=freeAge(men()),g=freeAge(0)-a;if(!men())return '';if(g>0)return `Avec ${eur(men())} par mois : âge de liberté estimé à <b>${yam(a)}</b>, soit <b>${ym(g)}</b> plus tôt.`;let x=men();while(x<2000&&freeAge(0)-freeAge(x)<12)x+=10;return `Avec ${eur(men())} par mois, l'âge ne bouge pas encore : il faudrait environ <b>${eur(x)} par mois</b> pour gagner un an. Ce montant augmente en revanche votre revenu à la retraite d'environ <b>${eur(rente(men()))} par mois</b>.`},
 5:()=>{const A=fvAt(C5.m,64-C5.a),B=fvAt(C5.m,64-C5.b),pa=C5.m*12*Math.max(0,64-C5.a),pb=C5.m*12*Math.max(0,64-C5.b);return `<div class="cmp"><div class="cc"><span>Début à ${C5.a} ans</span><b class="num">${eur(A)}</b><small>${eur(pa)} versés</small></div><div class="cc"><span>Début à ${C5.b} ans</span><b class="num">${eur(B)}</b><small>${eur(pb)} versés</small></div></div>${A>B?`Commencer ${Math.abs(C5.b-C5.a)} ans plus tôt représente <b>${eur(A-B)}</b> de plus à 64 ans, pour ${eur(pa-pb)} de versements supplémentaires.`:'Choisissez un âge de début plus jeune pour voir l\'écart.'}<br><small>Hypothèse : 6 %/an avant inflation, jusqu'à 64 ans.</small>`},
 6:()=>+S.cred>0?`Priorité : rembourser ces <b>${eur(S.cred)}</b> avant d'investir.`:`Aucun crédit coûteux : vous pouvez passer à l'étape suivante.`,
 7:()=>{const g=freeAge(0)-freeAge(men());return `Âge de liberté : <b>${yam(freeAge(0))}</b> au départ, <b>${yam(freeAge(men()))}</b> aujourd'hui${g>0?` (${ym(g)} plus tôt)`:''}. Épargne prévue : <b>${eur(men())} par mois</b>${cutsTotal()?`, dont ${eur(cutsTotal())} d'économies identifiées`:''}.`},
 8:()=>{const lo=need()*3,mi=lo-(+S.liv||0);return `Réserve cible : <b>${eur(lo)}</b> (3 mois) à ${eur(need()*6)} (6 mois). ${mi>0?`Montant manquant : <b>${eur(mi)}</b>.`:'<b>Votre réserve est constituée.</b>'}`},
 9:()=>{const n=Object.values(S.has).filter(Boolean).length;return n?`${n} livret${n>1?'s':''} déjà ouvert${n>1?'s':''} : inutile d'en ouvrir un nouveau pour commencer.`:'Aucun livret pour l\'instant. Un Livret A s\'ouvre en quelques minutes auprès de votre banque.'},
-10:()=>{const v=+S.vamt||men(),mi=need()*3-(+S.liv||0);return v>0&&mi>0?`${eur(v)} le ${S.vday} de chaque mois : réserve constituée dans environ <b>${Math.ceil(mi/v)} mois</b>.`:`Virement programmé le ${S.vday} de chaque mois.`},
+10:()=>{const v=+S.vamt||men(),mi=need()*3-(+S.liv||0);return (v>0&&mi>0?`${eur(v)} le ${S.vday} de chaque mois : réserve constituée dans environ <b>${Math.ceil(mi/v)} mois</b>.`:`Virement programmé le ${S.vday} de chaque mois.`)+`<br><small>Ce virement fait partie de vos ${eur(men())} d'épargne mensuelle. Une fois la réserve constituée, il sera redirigé vers votre enveloppe (étape 21).</small>`},
 11:()=>S.pens?`Le calcul utilise désormais votre estimation. Âge de liberté : <b>${yam(freeAge(men()))}</b>.`:'Sans estimation, l\'hypothèse de 60 % du revenu est conservée.',
 12:()=>{const n=S.flags.filter(Boolean).length;return n===4?'<b>Les quatre signaux sont acquis.</b> En cas de doute, consultez les listes noires de l\'AMF.':n?`${n} sur 4.`:''},
 13:()=>{const n=S.errs.filter(Boolean).length;return n?`${n} erreur${n>1?'s':''} identifiée${n>1?'s':''}. Les étapes du parcours en corrigent la plupart.`:''},
@@ -285,7 +290,7 @@ const R={
 18:()=>!S.quiz?'':S.quiz==='b'?'<b>Exact.</b> Comme il suit un indice, ses frais sont généralement bas.':'<b>Non.</b> Un fonds indiciel regroupe des centaines d\'entreprises, et sa valeur peut baisser.',
 19:()=>S.prof?`Profil ${PN[S.prof]} : âge de liberté estimé à <b>${yam(freeAge(men()))}</b>. Dans une crise comme 2008, 10 000 € auraient pu perdre temporairement environ <b>${eur(DD[S.prof]*100)}</b>.`:'',
 20:()=>{const n=S.open.filter(Boolean).length;return n===5?'<b>Enveloppe ouverte.</b> Prochaine étape : le versement programmé.':n?`${n} étape${n>1?'s':''} sur 5.`:''},
-21:()=>{const v=+S.eamt||men();return v?`${eur(v)} le ${S.eday} de chaque mois. Sur 20 ans à 6 %/an, environ <b>${eur(fvAt(v,20))}</b>.`:''},
+21:()=>{const v=+S.eamt||men(),liv=+S.vamt||0,mi=need()*3-(+S.liv||0);return v?`${eur(v)} le ${S.eday} de chaque mois. Sur 20 ans à 6 %/an, environ <b>${eur(fvAt(v,20))}</b>.`+(liv&&mi>0?`<br><small>Tant que votre réserve n'est pas constituée, répartissez vos ${eur(men())} mensuels entre le livret (${eur(liv)}) et l'enveloppe (${eur(Math.max(0,men()-liv))}).</small>`:''):''},
 22:()=>{const g=freeAge(0)-freeAge(men());return `Âge de liberté estimé : <b>${yam(freeAge(men()))}</b>${g>0?`, soit ${ym(g)} plus tôt qu'au départ`:''}.`},
 23:()=>{const d=DD[S.prof]||24;return `Avec votre profil, une crise comparable à 2008 aurait pu réduire 10 000 € d'environ <b>${eur(d*100)}</b> temporairement.${S.rule?` Votre règle : « ${esc(S.rule)} ».`:''}`},
 24:()=>{const g=freeAge(men()-(S.plus10?10:0))-freeAge(men()+(S.plus10?0:10));return S.plus10?`Versement porté à <b>${eur(men())}</b> par mois.${g>0?` Gain : ${ym(g)}.`:''}`:(g>0?`+10 € par mois avanceraient votre âge de liberté de <b>${ym(g)}</b>.`:'+10 € par mois représentent 2 400 € de versements supplémentaires sur 20 ans.')},
@@ -303,7 +308,7 @@ function feedback(){const r=$('res');if(!r)return;r.innerHTML=(R[view]||(()=>'')
 const SKY=[[0,['#0b1d2e','#13304a','#24405a']],[.5,['#13304a','#3b4f66','#8a6a5a']],[1,['#1f4a5a','#6b6f6a','#c9925e']]];
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
 function sky(t){let i=0;while(i<SKY.length-2&&t>SKY[i+1][0])i++;const[a,A]=SKY[i],[b,B]=SKY[i+1],k=Math.min(1,Math.max(0,(t-a)/(b-a)));const s=$('top').style;A.forEach((c,j)=>s.setProperty('--s'+(j+1),mix(c,B[j],k)));s.setProperty('--sb',`calc(-70% + ${t*45}%)`)}
-function top(){const a=freeAge(men()),g=freeAge(0)-a;
+function top(){if(!$('hyp').hidden)hyp();const a=freeAge(men()),g=freeAge(0)-a;
   $('age').innerHTML=Math.floor(a/12)+`<small> ans${a%12?` et ${a%12} mois`:''}</small>`;
   $('gain').innerHTML=g>0?`<b>${ym(g)}</b> plus tôt qu'au départ (${yam(freeAge(0))})`:`Point de départ, sans épargne supplémentaire`;
   $('day').textContent=day>30?'Terminé':`${day} / 30`;$('mo').textContent=eur(men());$('pbar').style.width=Math.min(100,(day-1)/30*100)+'%';
@@ -344,6 +349,9 @@ const EX={...clone(DEF),name:'Camille',dep:2100,cuts:[['Abonnement vidéo','14']
 document.querySelector('.demo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const go=+b.dataset.go;
   if(go===1){S=clone(DEF);day=1}else{S=clone(EX);if(go===15)Object.assign(S,{q:['','',''],quiz:'',prof:'',open:[0,0,0,0,0],eamt:'',rule:'',plus10:false,kids:'',bilan:''});day=go===30?31:go}
   view=Math.min(day,31);save();render()});
+function hyp(){$('hyp').innerHTML=`<ul><li>Rendement : ${S.prof?`${(NOM[S.prof]*100)} %/an (profil ${PN[S.prof]})`:'4 %/an tant que le profil n\'est pas choisi (étape 19)'}, avant inflation.</li><li>Inflation : 2 %/an, appliquée aux besoins, aux versements et à la retraite.</li><li>Besoins : ${S.dep?`vos dépenses réelles (${eur(S.dep)}/mois)`:'75 % du revenu, en attendant vos dépenses (étape 2)'}.</li><li>Retraite publique dès 64 ans : ${S.pens?`votre estimation (${eur(S.pens)}/mois)`:'60 % du revenu, en attendant votre estimation (étape 11)'}.</li><li>Épargne consommée jusqu'à 90 ans.</li></ul>`}
+$('hypb').onclick=()=>{const h=$('hyp'),o=h.hidden;h.hidden=!o;$('hypb').setAttribute('aria-expanded',o);if(o)hyp()};
+if(/github\.io$/.test(location.hostname)&&!/demo/.test(location.search))$('demo').hidden=true;
 // Assistant IA (disponible uniquement dans Claude)
 (async()=>{let sample=null;try{sample=await window.claude?.use("sample")}catch(e){}if(!sample)return;$('coach').hidden=false;
  const ctx=()=>{const a=freeAge(men()),base=freeAge(0);return `Données de l'utilisateur (euros, mensuel) : âge ${S.age}, revenu net ${S.rev}, épargne actuelle ${S.cap}, dépenses ${S.dep??'non renseignées'}, économies identifiées ${cutsTotal()}, épargne mensuelle ${men()}, crédits à plus de 5 % ${S.cred||0}, livrets ${S.liv||0}, profil ${PN[S.prof]||'non choisi'}, retraite estimée ${S.pens??'non renseignée (hypothèse 60 % du revenu)'}. Âge de liberté estimé : ${Math.floor(a/12)} ans et ${a%12} mois (sans épargne : ${Math.floor(base/12)} ans). Étape ${Math.min(day,30)} sur 30${day<=30?`, thème : « ${D[day-1].t} »`:' (parcours terminé)'}.`};
