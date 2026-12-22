@@ -3,129 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mon défi · Libre à</title>
+<title>Mon espace · Libre à</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--sun:#ff6a2b;--gold:#ffc94a;--teal:#0f4c45;--deep:#0a2f2b;--ink:#13241f;--mute:#5d6b66;--line:#eadfce;--bg:#fff8ef;--card:#fff;--red:#c2410c}
+:root{--acc:#e8622a;--acc2:#f3a64a;--teal:#0f4c45;--deep:#0b2a27;--ink:#16201e;--mute:#5f6b68;--line:#e6e2da;--bg:#f7f5f1;--card:#fff;--soft:#f3f0ea;--ok:#1f6b5c;--red:#b4431b}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.15;margin:0}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-/* ciel */
-.top{position:relative;overflow:hidden;color:var(--tx,#fff);background:linear-gradient(180deg,var(--s1),var(--s2) 45%,var(--s3) 80%,var(--s4));transition:background 1s;padding:18px 0 120px}
-.sun{position:absolute;left:50%;width:min(70vw,520px);aspect-ratio:1;transform:translateX(-50%);bottom:var(--sb,-60%);border-radius:50%;background:radial-gradient(circle,#fff6cf 0%,#ffd45a 32%,rgba(255,170,60,.45) 50%,rgba(255,180,60,0) 70%);transition:bottom 1.2s cubic-bezier(.2,.8,.2,1)}
-.hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:110px}
+.num{font-variant-numeric:tabular-nums}
+/* En-tête */
+.top{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--s1),var(--s2) 60%,var(--s3));transition:background 1s;padding:16px 0 92px}
+.sun{position:absolute;left:50%;width:min(80vw,640px);aspect-ratio:1;transform:translateX(-50%);bottom:var(--sb,-70%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.55) 0%,rgba(243,166,74,.22) 38%,rgba(243,166,74,0) 66%);transition:bottom 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.logo{font:800 20px Unbounded}.logo b{color:var(--gold)}
-.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
-.who i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--deep);display:grid;place-items:center;font:700 14px Unbounded;font-style:normal}
-.hero{position:relative;z-index:2;text-align:center;margin-top:34px}
-.hero p{margin:0;font-weight:600;opacity:.9}
-.age{font:800 clamp(72px,13vw,140px) Unbounded;line-height:1;margin:8px 0 4px;text-shadow:0 4px 30px rgba(0,0,0,.12)}
-.age small{font-size:.3em}
-.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pill{background:var(--deep);color:#fff;border-radius:999px;padding:7px 16px;font-weight:600;font-size:15px}
-.pill b{color:var(--gold)}
-/* corps */
-main{margin-top:-70px;position:relative;z-index:3;padding-bottom:60px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 20px 50px -30px rgba(10,47,43,.35)}
-.today .lbl{display:inline-flex;gap:8px;align-items:center;font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
-.today h2{font-size:clamp(22px,3vw,30px);margin:10px 0 6px}
-.subj{color:var(--mute);font-weight:600;margin:0 0 14px}
-.msg p{margin:0 0 12px}
-.act{background:#fff4e0;border-radius:18px;padding:16px 18px;margin:16px 0;font-weight:600}
-.act b{display:block;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#9a5a00;margin-bottom:4px}
-.done{width:100%;border:0;border-radius:16px;background:var(--sun);color:#fff;font-weight:700;font-size:18px;padding:16px;min-height:56px;transition:transform .15s}
-.done:active{transform:scale(.98)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;color:#fff;text-decoration:none}.logo b{color:var(--acc2)}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;opacity:.9}
+.who i{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-top:40px}
+.hero .k{margin:0;font-size:14px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.age{font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:-.04em;margin:6px 0 0}
+.age small{font-size:.32em;font-weight:600;letter-spacing:0;opacity:.85}
+.delta{margin:10px 0 0;font-size:16px;opacity:.9}
+.delta b{color:var(--acc2)}
+.stat{display:flex;gap:28px}
+.stat div{min-width:110px}
+.stat span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:600}
+.stat b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.bar{height:4px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:28px;position:relative;z-index:2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .6s}
+/* Corps */
+main{margin-top:-56px;position:relative;z-index:3;padding-bottom:60px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(11,42,39,.25)}
+.lbl{font-size:13px;font-weight:600;color:var(--mute)}
+.lbl b{color:var(--acc)}
+.today h2{font-size:clamp(24px,3vw,30px);margin:8px 0 4px}
+.lead{color:var(--mute);font-size:17px;margin:0 0 18px}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.sec h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700}
+.sec p{margin:0 0 10px}
+.todo{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.todo::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:9px}
+.lnk{font-weight:600;color:var(--teal)}
+.done{width:100%;border:0;border-radius:10px;background:var(--deep);color:#fff;font-weight:600;font-size:16px;padding:14px;min-height:52px;margin-top:20px}
+.done:hover{background:#123d38}
+.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
 .foot{font-size:12px;color:var(--mute);margin:14px 0 0}
-.side{display:flex;flex-direction:column;gap:20px}
-.prog h3{font-size:18px;margin-bottom:4px}
-.prog .n{color:var(--mute);font-size:14px;margin:0 0 14px}
-.wk{margin:10px 0}
-.wk span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dot{width:30px;height:30px;border-radius:10px;border:0;background:#f1e8da;color:var(--mute);font:700 12px Inter;display:grid;place-items:center}
-.dot.ok{background:var(--teal);color:#fff}
-.dot.now{background:var(--sun);color:#fff;box-shadow:0 0 0 3px #ffd8c4}
-.dot:disabled{cursor:default}
-.lock{position:relative}
-.lock h3{font-size:17px;margin-bottom:6px}
-.lock p{margin:0;color:var(--mute);font-size:14px}
-.lock .tag{display:inline-block;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:#f1e8da;color:var(--mute);border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.lock.open .tag{background:#dff3ec;color:var(--teal)}
-.cert{background:linear-gradient(135deg,#ffc94a,#ff8a3d);border-radius:22px;padding:24px;color:var(--deep);text-align:center}
-.cert small{font:700 12px Inter;letter-spacing:.1em;text-transform:uppercase}
-.cert b{display:block;font:800 clamp(20px,2.6vw,26px) Unbounded;margin:10px 0}
-.cert button{border:0;background:var(--deep);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
-.demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:28px auto 0;font-size:13px;color:var(--mute)}
-.demo button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--deep);color:#fff;padding:14px 20px;border-radius:16px;font-weight:600;transition:transform .4s;z-index:9;max-width:90vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
-.toast b{color:var(--gold)}
-.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px}
-.fl label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
-.fl input[type=number],.fl input[type=text],.fl select{font:600 17px Inter;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;background:#fffdf9;width:100%}
-.fl .chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:44px}
-.fl .chk input{width:20px;height:20px;accent-color:var(--sun)}
-.full{grid-column:1/-1}
-.rng{grid-column:1/-1}
-.rng input{width:100%;accent-color:var(--sun);min-height:32px}
-.rng b{font:700 22px Unbounded;color:var(--sun)}
-.res{background:#eef7f3;border-radius:14px;padding:12px 14px;font-weight:600;margin-top:10px}
-.res b{color:var(--teal)}
-.seg3{display:flex;gap:6px;grid-column:1/-1;flex-wrap:wrap}
-.seg3 button{flex:1 1 120px;border:1px solid var(--line);background:#fffdf9;border-radius:14px;padding:10px;min-height:56px;font-weight:700;display:flex;flex-direction:column;align-items:center}
+/* Champs */
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0 4px}
+.fl label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.fl input[type=number],.fl input[type=text],.fl input[type=date],.fl select{font:500 16px Inter;color:var(--ink);border:1px solid #d9d4ca;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff;width:100%}
+.fl input:focus,.fl select:focus{border-color:var(--teal);outline:2px solid rgba(15,76,69,.15)}
+.fl .chk{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px;font-weight:500;min-height:40px}
+.fl .chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal);flex:none}
+.fl .chk span b{display:block;font-weight:600}
+.full,.rng{grid-column:1/-1}
+.rng input{width:100%;accent-color:var(--teal);min-height:28px}
+.rng b{color:var(--ink);font-weight:700}
+.seg3{display:flex;gap:8px;grid-column:1/-1;flex-wrap:wrap}
+.seg3 button{flex:1 1 120px;border:1px solid #d9d4ca;background:#fff;border-radius:10px;padding:10px;min-height:52px;font-weight:600;display:flex;flex-direction:column;align-items:center}
 .seg3 button small{font-weight:500;color:var(--mute)}
 .seg3 button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.seg3 button[aria-pressed=true] small{color:#cfe3dd}
-.nums h3{font-size:17px;margin-bottom:8px}
-.nums dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin:0;font-size:14px}
-.nums dt{color:var(--mute)}.nums dd{margin:0;font-weight:700;text-align:right}
-.nums .empty{grid-column:1/-1;color:var(--mute)}
-.coach{background:linear-gradient(160deg,#0a2f2b,#0f4c45);color:#fff;border:0}
-.ch{display:flex;gap:14px;align-items:center}
-.spark{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,#ffc94a,#ff6a2b);display:grid;place-items:center;font-size:22px;color:#0a2f2b}
-.coach h3{font-size:18px}.coach .ch p{margin:2px 0 0;font-size:14px;opacity:.8}
-.tip{margin-top:16px;width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--deep);font-weight:700;padding:13px;min-height:50px}
-.ask{display:flex;gap:8px;margin-top:10px}
-.ask input{flex:1;min-width:0;font:500 15px Inter;border:0;border-radius:12px;padding:12px;min-height:46px}
-.ask button{border:0;border-radius:12px;background:#fff;color:var(--deep);font-weight:700;padding:0 16px;min-height:46px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chips button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
-.ans{white-space:pre-wrap;margin-top:14px;font-size:15px;line-height:1.6}
-.ans:empty{display:none}
-.ans.wait{opacity:.7}
-.coach .foot{color:#cfe3dd}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.cc{background:#eef7f3;border-radius:16px;padding:14px;text-align:center}
-.cc:first-child{background:#fff1d6}
-.cc span{display:block;font-size:13px;font-weight:700;color:var(--mute)}
-.cc b{display:block;font:800 clamp(20px,2.6vw,28px) Unbounded;color:var(--teal);margin:4px 0}
-.cc:first-child b{color:var(--sun)}
+.seg3 button[aria-pressed=true] small{color:#c6d8d3}
+.qq{margin:8px 0 0;font-weight:600;grid-column:1/-1}
+.res{background:var(--soft);border-left:3px solid var(--teal);border-radius:8px;padding:12px 14px;margin-top:14px}
+.res:empty{display:none}
+.res b{color:var(--teal)}
+.res small{color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.cc span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.cc b{display:block;font-size:22px;font-weight:700;color:var(--ink)!important;margin:2px 0}
 .cc small{color:var(--mute)}
-.cmpt{grid-column:1/-1;margin:4px 0 0;font-weight:600}
-.shr{margin:12px 0 4px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px}
-.tbl{overflow-x:auto;margin:14px 0 4px}
+.tbl{overflow-x:auto;margin:12px 0 4px}
 .tbl table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-.tbl thead th{font:700 13px Unbounded;color:var(--teal)}
-.tbl tbody th{font-weight:700;width:22%}
-.qq{margin:8px 0 0;font-weight:700}
-.lnk{font-weight:700;color:var(--teal)}
-.dot.sel{outline:3px solid var(--gold);outline-offset:1px}
-.plan1{background:#fff8ef;border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:14px}
-.plan1 h3{font-size:18px;margin-bottom:10px}
-.plan1 dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0}
-.plan1 dt{color:var(--mute)}.plan1 dd{margin:0;font-weight:700;text-align:right}
-.res:empty,.res[hidden]{display:none}
-.fl .chk span b{display:block}
+.tbl thead th{font-size:13px;color:var(--teal)}
+.tbl tbody th{font-weight:600;width:22%;color:var(--mute)}
+.plan1{border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:12px}
+.plan1 h3{font-size:17px;margin-bottom:10px}
+.plan1 dl,.nums dl,.recap dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:14px}
+.plan1 dt,.nums dt,.recap dt{color:var(--mute)}.plan1 dd,.nums dd,.recap dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.recap{border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:8px}
+.recap .big{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--teal);margin:2px 0 14px}
+/* Colonne */
+.side h3{font-size:16px;margin-bottom:4px}
+.side .n{color:var(--mute);font-size:14px;margin:0 0 14px}
+.wk{margin:12px 0}
+.wk span{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--mute)}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--mute);font-size:12px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.dot.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.dot.now{border:2px solid var(--acc);color:var(--acc)}
+.dot.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--acc2)}
+.dot:disabled{cursor:default;opacity:.6}
+.nums .empty{grid-column:1/-1;color:var(--mute)}
+.lock h3{font-size:16px;margin-bottom:6px}
+.lock p{margin:0;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--mute);border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.lock.open .tag{background:#e3f0ec;color:var(--ok)}
+/* Assistant */
+.coach h3{font-size:16px}
+.coach .sub{margin:2px 0 14px;font-size:14px;color:var(--mute)}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;font:500 15px Inter;border:1px solid #d9d4ca;border-radius:8px;padding:10px 12px;min-height:44px}
+.ask button,.tip{border:0;border-radius:8px;background:var(--deep);color:#fff;font-weight:600;padding:0 16px;min-height:44px}
+.tip{width:100%;margin-bottom:10px;background:#fff;color:var(--deep);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.ans{white-space:pre-wrap;margin-top:14px;font-size:15px;background:var(--soft);border-radius:8px;padding:12px 14px}
+.ans:empty{display:none}
+.ans.wait{color:var(--mute)}
+.demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin:28px auto 0;font-size:13px;color:var(--mute)}
+.demo button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-weight:600;min-height:36px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:10px;font-weight:500;font-size:15px;transition:transform .35s;z-index:9;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.toast b{color:var(--acc2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:1fr}.stat{gap:20px}.card{padding:22px}}
 @media print{body *{visibility:hidden}.plan1,.plan1 *{visibility:visible}.plan1{position:absolute;left:0;top:0;width:100%;border:0}}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -133,100 +133,99 @@ main{margin-top:-70px;position:relative;z-index:3;padding-bottom:60px}
 <header class="top" id="top">
   <div class="sun" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="nav"><a class="logo" href="./" style="color:inherit;text-decoration:none">Libre <b>à</b></a><div class="who"><span id="wn">Mon défi</span><i id="wi">?</i></div></nav>
+    <nav class="nav"><a class="logo" href="./">Libre <b>à</b></a><div class="who"><span id="wn">Mon espace</span><i id="wi">·</i></div></nav>
     <div class="hero" aria-live="polite">
-      <p>Ton âge de liberté aujourd'hui</p>
-      <div class="age" id="age">64</div>
-      <div class="pills"><span class="pill" id="gain">Point de départ : 64 ans</span><span class="pill" id="day">Jour 1 sur 30</span></div>
+      <div><p class="k">Âge de liberté estimé</p><div class="age num" id="age">64</div><p class="delta" id="gain">Point de départ</p></div>
+      <div class="stat"><div><span>Étape</span><b class="num" id="day">1 / 30</b></div><div><span>Épargne mensuelle</span><b class="num" id="mo">0 €</b></div></div>
     </div>
+    <div class="bar" aria-hidden="true"><i id="pbar"></i></div>
   </div>
-  <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C240 10 420 90 720 50 S1200 20 1440 55 V110 H0Z" fill="#2f7d6b" opacity=".75"/><path d="M0 85 C300 50 520 105 860 75 S1260 60 1440 80 V110 H0Z" fill="#fff8ef"/></svg>
 </header>
 
 <main class="wrap">
   <div class="grid">
-    <div class="side"><article class="card today" id="today"></article>
+    <div class="col">
+      <article class="card today" id="today"></article>
       <section class="card coach" id="coach" hidden>
-        <div class="ch"><span class="spark" aria-hidden="true">✦</span><div><h3>Ton coach</h3><p>Il connaît tes chiffres et t'explique, sans rien te vendre.</p></div></div>
-        <button type="button" class="tip" id="tip">Mon conseil du jour</button>
-        <form id="ask" class="ask"><label for="q" class="sr">Ta question</label><input id="q" type="text" placeholder="Pose ta question : « C'est quoi un PEA ? »" autocomplete="off"><button type="submit">Demander</button></form>
+        <h3>Une question ?</h3>
+        <p class="sub">L'assistant connaît vos chiffres et répond simplement. Il ne recommande aucun produit.</p>
+        <button type="button" class="tip" id="tip">Un conseil adapté à l'étape du jour</button>
+        <form id="ask" class="ask"><label for="q" class="sr">Votre question</label><input id="q" type="text" placeholder="Ex. : qu'est-ce qu'un PEA ?" autocomplete="off"><button type="submit">Envoyer</button></form>
         <div class="chips" id="chips"></div>
         <div class="ans" id="ans" aria-live="polite"></div>
-        <p class="foot">Réponses générées par IA, à visée pédagogique : pas un conseil en investissement personnalisé.</p>
-      </section></div>
-    <aside class="side">
-      <section class="card prog"><h3>Ton parcours</h3><p class="n" id="pn"></p><div id="weeks"></div></section>
-      <section class="card nums"><h3>Mes chiffres</h3><dl id="nums"></dl></section>
-      <section class="card lock" id="plan"><span class="tag">Jour 28</span><h3>Ton plan sur une page</h3><p>Ton montant, ton enveloppe, ton profil, ta règle si les marchés chutent. À garder et à relire une fois par an.</p></section>
-      <section class="card lock" id="month"><span class="tag">Après le jour 30</span><h3>Ton point du mois</h3><p>Chaque mois : ce que tu as versé, ton nouvel âge de liberté, une question expliquée simplement.</p></section>
+        <p class="foot">Réponses générées par IA, à visée pédagogique. Elles ne constituent pas un conseil en investissement.</p>
+      </section>
+    </div>
+    <aside class="col side">
+      <section class="card"><h3>Parcours</h3><p class="n" id="pn"></p><div id="weeks"></div></section>
+      <section class="card nums"><h3>Vos chiffres</h3><dl id="nums" style="margin-top:10px"></dl></section>
+      <section class="card lock" id="plan"><span class="tag">Étape 28</span><h3>Votre plan sur une page</h3><p>Montant, enveloppe, profil, règle en cas de baisse. À conserver et à relire chaque année.</p></section>
+      <section class="card lock" id="month"><span class="tag">Après l'étape 30</span><h3>Le point mensuel</h3><p>Chaque mois : vos versements, votre âge de liberté mis à jour et une question expliquée.</p></section>
     </aside>
   </div>
-  <div class="demo" aria-label="Commandes de démonstration"><span>Démo :</span><button type="button" data-go="1">Recommencer</button><button type="button" data-go="15">Aller au jour 15</button><button type="button" data-go="30">Aller au jour 30</button></div>
+  <div class="demo" aria-label="Commandes de démonstration"><span>Démonstration :</span><button type="button" data-go="1">Recommencer</button><button type="button" data-go="15">Aller à l'étape 15</button><button type="button" data-go="30">Voir la fin</button></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 {
 const $=i=>document.getElementById(i);
-// t: titre, s: objet, p: message, a: action, w: semaine
+// t: titre, s: en une phrase, p: explication, a: à faire
 const D=[
-// Semaine 1 · Y voir clair
-{t:'Ton point de départ',s:'Ton soleil est encore couché (et c\'est normal)',p:['Bienvenue dans le défi Libre à. Aujourd\'hui, une seule chose : poser ton point de départ.','Pas de jugement : la plupart des gens commencent sans rien. Ce qui compte, c\'est la direction.'],a:'Entrer ton âge, ton revenu et ce que tu as déjà mis de côté.'},
-{t:'Où part ton argent',s:'5 minutes pour savoir combien tu dépenses vraiment',p:['On ne peut pas épargner ce qu\'on ne voit pas. Ouvre ton appli bancaire et additionne les dépenses du mois dernier : logement, courses, transport, abonnements, loisirs.','Un ordre de grandeur suffit. Ce chiffre sert aussi à calculer ce dont tu auras besoin plus tard.'],a:'Entrer tes dépenses du mois dernier.'},
-{t:'Trouver de l\'argent sans se priver',s:'Les 3 dépenses que tu ne verras pas partir',p:['Abonnements oubliés, forfait téléphone, assurances : ce sont les dépenses qu\'on renégocie le moins.','Résilier ou changer d\'offre, c\'est souvent 10 à 30 € par mois récupérés, sans rien changer à ta vie.'],a:'Noter 3 dépenses à réduire et ce qu\'elles te feront gagner.'},
-{t:'Ton montant',s:'Combien mettre de côté ? Moins que tu ne crois',p:['Le bon montant, c\'est celui que tu tiens tous les mois sans y penser. Mieux vaut 50 € pendant 20 ans que 300 € abandonnés au bout de 3 mois.','Repère simple : ce que tu as trouvé hier, plus un petit effort.'],a:'Choisir ton montant mensuel et regarder le soleil se lever.'},
-{t:'L\'arme secrète : le temps',s:'Pourquoi commencer cette année change tout',p:['Quand ton épargne rapporte, ces gains rapportent à leur tour. Avec le temps, l\'effet s\'accélère : ce sont les intérêts composés.','Compare toi-même : le même effort, commencé 10 ans plus tôt.'],a:'Faire la comparaison et la partager à quelqu\'un qui devrait s\'y mettre.'},
-{t:'Les crédits qui mangent ton épargne',s:'Avant d\'épargner, regarde ce que tu rembourses',p:['Un crédit renouvelable ou un découvert permanent coûte souvent plus que ce qu\'une épargne peut rapporter. Le rembourser, c\'est un gain garanti.','Le crédit immobilier, lui, n\'est pas un problème : on le garde.'],a:'Entrer ce qu\'il te reste à rembourser sur tes crédits à plus de 5 %.'},
-{t:'Bilan de ta première semaine',s:'Ton soleil a déjà bougé',p:['En 6 jours, tu sais d\'où tu pars, où va ton argent et combien tu peux mettre de côté. C\'est plus que la plupart des gens en une vie.'],a:'Regarder le chemin parcouru depuis le jour 1.'},
+// Semaine 1 · Faire le point
+{t:'Votre point de départ',s:'Savoir d\'où l\'on part avant de décider quoi que ce soit.',p:['Trois chiffres suffisent pour estimer l\'âge à partir duquel votre épargne pourrait prendre le relais de votre salaire : votre âge, votre revenu net et ce que vous avez déjà mis de côté.','Ce premier résultat sert de référence. Tout le parcours consiste à le faire baisser.'],a:'Renseigner votre âge, votre revenu net mensuel et votre épargne actuelle.'},
+{t:'Vos dépenses réelles',s:'On ne peut pas épargner ce qu\'on ne mesure pas.',p:['Reprenez votre relevé du mois dernier et additionnez vos dépenses : logement, courses, transport, abonnements, loisirs. Un ordre de grandeur suffit.','Ce montant sert aussi à estimer ce dont vous aurez besoin plus tard, plutôt qu\'un pourcentage théorique de votre revenu.'],a:'Renseigner vos dépenses du mois dernier.'},
+{t:'Trois économies sans effort',s:'Les dépenses qu\'on ne renégocie jamais.',p:['Abonnements oubliés, forfait mobile, assurances : ce sont les postes les moins revus. Changer d\'offre ou résilier libère souvent 10 à 30 € par mois sans changer votre mode de vie.'],a:'Identifier trois dépenses à réduire et estimer le gain mensuel.'},
+{t:'Votre montant mensuel',s:'Le bon montant est celui que vous tiendrez.',p:['Mieux vaut 50 € versés pendant 20 ans que 300 € abandonnés au bout de trois mois. Partez des économies identifiées hier, puis ajoutez un effort raisonnable.'],a:'Fixer le montant que vous mettrez de côté chaque mois.'},
+{t:'L\'effet du temps',s:'Pourquoi commencer tôt compte davantage que le montant.',p:['Les gains produisent eux-mêmes des gains : ce sont les intérêts composés. Plus la durée est longue, plus l\'effet s\'accélère.','Comparez le même effort mensuel commencé à deux âges différents.'],a:'Faire la comparaison avec vos propres hypothèses.'},
+{t:'Vos crédits coûteux',s:'Rembourser avant d\'investir.',p:['Un crédit renouvelable ou un découvert permanent coûte généralement plus cher que ce qu\'un placement peut rapporter. Le rembourser revient à obtenir un rendement garanti.','Le crédit immobilier n\'est pas concerné : il se garde.'],a:'Renseigner le montant restant dû sur vos crédits à plus de 5 %.'},
+{t:'Bilan de la semaine 1',s:'Où vous en êtes après six étapes.',p:['Vous connaissez votre point de départ, vos dépenses, votre capacité d\'épargne et vos priorités de remboursement.'],a:'Relire votre bilan.'},
 // Semaine 2 · Se protéger
-{t:'Ton matelas de sécurité',s:'Le montant qui t\'évite de tout casser',p:['Avant d\'investir sur 20 ans, il faut pouvoir encaisser une panne de voiture ou un mois sans salaire sans toucher à tes placements.','Repère courant : 3 mois de dépenses, jusqu\'à 6 si ton revenu est irrégulier ou si tu fais vivre seul ton foyer.'],a:'Entrer ce que tu as déjà sur tes livrets.'},
-{t:'Où le ranger',s:'Disponible, garanti, sans impôt',p:['Le matelas doit être disponible à tout moment et ne jamais baisser. Les livrets réglementés cochent les trois cases : pas de frais, pas d\'impôt, retrait immédiat.','Livret A (jusqu\'à 22 950 €), LDDS (jusqu\'à 12 000 €), et le LEP si tes revenus le permettent : c\'est souvent le mieux rémunéré des trois.'],a:'Cocher les livrets que tu as déjà.'},
-{t:'Le premier virement',s:'Ce soir, ton matelas commence à se remplir',p:['Programme un virement automatique vers ton livret, le lendemain de ta paie. Ce que tu ne vois pas sur ton compte courant, tu ne le dépenses pas.','Quand le matelas est plein, ce même virement partira vers ton épargne long terme.'],a:'Programmer le virement dans ton appli bancaire, puis noter la date et le montant.'},
-{t:'Ta retraite publique',s:'Ton vrai chiffre en 5 minutes',p:['Jusqu\'ici, on a supposé que ta retraite vaudrait 60 % de ton revenu. Ton vrai chiffre existe : il est sur info-retraite.fr, avec ton compte France Connect.','Ton relevé de carrière donne une estimation de ta pension. Plus tu es jeune, plus elle est approximative, mais c\'est mieux qu\'une hypothèse.'],a:'Consulter ton estimation et l\'entrer ici.',link:['https://www.info-retraite.fr','Ouvrir info-retraite.fr']},
-{t:'Les arnaques à éviter',s:'Les 4 signaux qui doivent t\'alerter',p:['Les escrocs visent justement les gens qui se mettent à épargner. Ils se présentent comme des conseillers, des plateformes ou des « amis » sur les réseaux sociaux.','Avant d\'envoyer un euro, vérifie toujours le nom sur les listes noires de l\'AMF.'],a:'Lire les 4 signaux et les cocher.',link:['https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde','Listes noires de l\'AMF']},
-{t:'Les 5 erreurs qui coûtent cher',s:'Et comment les éviter',p:['Aucune n\'est grave si on la repère tôt. Coche celles que tu as déjà faites : c\'est la meilleure façon de ne pas les refaire.'],a:'Cocher les erreurs que tu as déjà faites.'},
-{t:'Bilan de ta deuxième semaine',s:'Tu es protégé',p:['Ton matelas se remplit, tu connais ta vraie retraite et tu sais repérer une arnaque. La semaine prochaine, on fait travailler ton argent.'],a:'Regarder où en est ton matelas.'},
-// Semaine 3 · Se lancer
-{t:'PEA, assurance-vie, PER',s:'Trois enveloppes, trois usages',p:['Une enveloppe, c\'est le contenant fiscal dans lequel tu places ton argent. Le choix de l\'enveloppe compte autant que ce qu\'on met dedans.','Voici l\'essentiel de chacune, en une ligne.'],a:'Lire le tableau en 3 minutes.'},
-{t:'Laquelle pour toi ?',s:'3 questions pour y voir clair',p:['Il n\'y a pas de bonne réponse universelle : tout dépend de ce que tu veux faire de cet argent, et quand.','Réponds honnêtement. Le résultat est une piste à explorer, pas une recommandation.'],a:'Répondre aux 3 questions.'},
-{t:'Les frais à regarder',s:'Ce qui grignote ton épargne sans bruit',p:['1 % de frais par an paraît peu. Sur 20 ans, c\'est une grosse part de tes gains qui part ailleurs.','Les deux frais à regarder : les frais sur versements et les frais annuels (contrat + support).'],a:'Comparer deux niveaux de frais sur ton épargne.'},
-{t:'Un fonds indiciel, c\'est quoi ?',s:'Le monde entier en un seul placement',p:['Un fonds indiciel (ETF) achète automatiquement toutes les entreprises d\'un indice, par exemple les quelque 1 400 plus grandes entreprises des pays développés.','Pas de gérant qui choisit, donc des frais très bas. Et tes œufs sont répartis dans des milliers de paniers.'],a:'Répondre à la question pour vérifier.'},
-{t:'Ta répartition',s:'Prudent, équilibré ou dynamique',p:['Plus tu as d\'actions, plus ton épargne peut monter… et chuter fort en route. Le bon profil, c\'est celui avec lequel tu dors bien.','Repère : un argent dont tu as besoin dans moins de 5 ans n\'a rien à faire en actions.'],a:'Choisir ton profil.'},
-{t:'Ouvrir ton enveloppe',s:'Écran par écran, en une soirée',p:['Ouvrir un PEA ou une assurance-vie se fait en ligne en 20 minutes. Prépare tes documents avant de commencer.','Compare 2 ou 3 offres sur les frais (jour 17) avant de choisir.'],a:'Suivre la liste et cocher chaque étape.'},
-{t:'Le virement qui change tout',s:'À partir d\'aujourd\'hui, ton épargne tourne toute seule',p:['Comme pour ton livret, programme un versement automatique vers ton enveloppe, juste après ta paie.','C\'est l\'action la plus importante du défi : tout le reste repose dessus.'],a:'Programmer le versement, puis noter la date et le montant.'},
-{t:'Bilan de ta troisième semaine',s:'Ça tourne',p:['Ton matelas te protège, ton enveloppe est ouverte, ton épargne part toute seule chaque mois. Tu as fait le plus dur.'],a:'Regarder ton nouvel âge de liberté.'},
-// Semaine 4 · Tenir
-{t:'Quand les marchés chutent',s:'Ce qui s\'est passé, et ce qu\'ont gagné ceux qui ont tenu',p:['En 2008 ou en 2020, les actions mondiales ont chuté de plus de 30 %. Ceux qui ont vendu ont figé leur perte. Ceux qui ont continué leurs versements ont acheté moins cher, et ont tout récupéré en quelques années.','Les performances passées ne préjugent pas des performances futures, mais une règle écrite à l\'avance évite les décisions de panique.'],a:'Écrire ta règle de conduite en cas de chute.'},
-{t:'+10 € par mois',s:'Le petit geste qui compte',p:['Ton virement tourne. Et si tu l\'augmentais de 10 € ? Tu ne le sentiras presque pas, ton âge de liberté si.'],a:'Augmenter ton virement de 10 €, si tu peux.'},
-{t:'Primes et coups de pouce',s:'Que faire d\'un 13e mois ?',p:['Prime, remboursement, cadeau : décide maintenant de la part que tu mettras de côté, avant que l\'argent arrive.','Une règle simple : une partie pour se faire plaisir, une partie pour plus tard.'],a:'Choisir ta règle pour les rentrées exceptionnelles.'},
-{t:'La fiscalité, simplement',s:'Ce que tu paieras, et quand',p:['Chaque enveloppe a sa règle. Retiens surtout la durée à partir de laquelle elle devient avantageuse.','Les règles fiscales peuvent changer : vérifie toujours la version en vigueur avant une décision importante.'],a:'Lire le tableau.'},
-{t:'Épargner pour tes enfants',s:'Les options simples',p:['Un livret au nom de l\'enfant, une assurance-vie, ou simplement ton propre plan qui augmente : chaque option a ses règles.','Avant tout, ta propre sécurité : un parent protégé protège ses enfants.'],a:'Décider si c\'est pour toi maintenant, plus tard, ou pas du tout.'},
-{t:'Ton plan sur une page',s:'À garder',p:['Tout ce que tu as décidé pendant le défi, réuni sur une page. Imprime-la ou garde-la en PDF.'],a:'Imprimer ou enregistrer ton plan.'},
-{t:'Ton bilan annuel',s:'Une date dans ton agenda',p:['Une fois par an, 30 minutes suffisent : vérifier ton matelas, augmenter ton virement si ton salaire a augmenté, relire ta règle en cas de chute.'],a:'Choisir la date de ton bilan annuel et la noter dans ton agenda.'},
-{t:'Ton certificat',s:'Tu l\'as fait',p:['30 jours, 30 actions. Ton épargne tourne toute seule et tu sais où tu vas.','Partage ton certificat : c\'est peut-être le déclic pour quelqu\'un autour de toi.'],a:'Valider ton dernier jour.'}];
-const W=[['Semaine 1 · Y voir clair',1,7],['Semaine 2 · Se protéger',8,14],['Semaine 3 · Se lancer',15,22],['Semaine 4 · Tenir',23,30]];
+{t:'Votre épargne de sécurité',s:'La réserve qui évite de vendre au mauvais moment.',p:['Avant d\'investir à long terme, il faut pouvoir faire face à une dépense imprévue ou à une baisse de revenu sans toucher à ses placements.','Repère courant : trois mois de dépenses, jusqu\'à six si vos revenus sont irréguliers ou si vous êtes seul à assumer les charges du foyer.'],a:'Renseigner ce dont vous disposez déjà sur vos livrets.'},
+{t:'Où placer cette réserve',s:'Disponible, garantie, sans impôt.',p:['Les livrets réglementés réunissent ces trois conditions : Livret A (plafond de 22 950 €), LDDS (12 000 €) et, sous conditions de revenus, le LEP, généralement le mieux rémunéré.','Leur rôle n\'est pas de rapporter, mais de vous protéger.'],a:'Indiquer les livrets que vous détenez.'},
+{t:'Le virement automatique',s:'Épargner avant de dépenser.',p:['Programmez un virement permanent vers votre livret le lendemain du versement de votre salaire. Ce qui n\'apparaît pas sur le compte courant n\'est pas dépensé.','Une fois la réserve constituée, ce virement sera redirigé vers votre épargne de long terme.'],a:'Programmer le virement dans votre banque, puis renseigner la date et le montant.'},
+{t:'Votre retraite publique',s:'Remplacer l\'hypothèse par votre estimation.',p:['Jusqu\'ici, le calcul suppose une retraite égale à 60 % de votre revenu. Votre estimation personnelle est disponible sur info-retraite.fr, avec votre compte FranceConnect.','Elle reste approximative si vous êtes loin de la retraite, mais elle est plus fiable qu\'une moyenne.'],a:'Consulter votre estimation et la renseigner.',link:['https://www.info-retraite.fr','info-retraite.fr']},
+{t:'Repérer une arnaque',s:'Quatre signaux à connaître.',p:['Les escroqueries visent en priorité les personnes qui commencent à épargner : faux conseillers, fausses plateformes, contacts sur les réseaux sociaux.','Avant tout versement, vérifiez le nom de l\'intermédiaire sur les listes noires de l\'AMF.'],a:'Lire les quatre signaux et les cocher.',link:['https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde','Listes noires de l\'AMF']},
+{t:'Les erreurs les plus coûteuses',s:'Cinq réflexes à éviter.',p:['Aucune de ces erreurs n\'est grave si elle est identifiée tôt. Cochez celles qui vous concernent.'],a:'Cocher les erreurs déjà commises.'},
+{t:'Bilan de la semaine 2',s:'Votre protection en place.',p:['Votre réserve se constitue, vous connaissez votre estimation de retraite et les signaux d\'alerte. La semaine prochaine porte sur l\'épargne de long terme.'],a:'Relire votre bilan.'},
+// Semaine 3 · Investir
+{t:'PEA, assurance-vie, PER',s:'Trois enveloppes, trois usages.',p:['Une enveloppe est le cadre fiscal dans lequel vous placez votre épargne. Son choix compte autant que les placements qu\'elle contient.'],a:'Lire le tableau comparatif.'},
+{t:'Quelle enveloppe vous correspond',s:'Trois questions pour orienter votre choix.',p:['Il n\'existe pas de réponse universelle : tout dépend de l\'usage prévu et de l\'horizon. Le résultat est une orientation générale, pas une recommandation personnalisée.'],a:'Répondre aux trois questions.'},
+{t:'Les frais',s:'Un point de frais pèse lourd sur 20 ans.',p:['Deux types de frais sont à vérifier : les frais sur versements et les frais annuels (contrat et supports). Un écart d\'un point par an représente une part importante des gains sur longue période.'],a:'Comparer deux niveaux de frais.'},
+{t:'Les fonds indiciels',s:'Investir dans des centaines d\'entreprises en une fois.',p:['Un fonds indiciel (ETF) reproduit un indice, par exemple les quelque 1 400 plus grandes entreprises des pays développés. Il n\'y a pas de sélection par un gérant, d\'où des frais généralement bas.','Sa valeur varie avec les marchés : elle peut baisser.'],a:'Répondre à la question de vérification.'},
+{t:'Votre profil',s:'Le niveau de risque que vous acceptez.',p:['Plus la part d\'actions est élevée, plus le rendement espéré est important, et plus les baisses temporaires peuvent être fortes. Une somme nécessaire dans moins de cinq ans ne devrait pas être investie en actions.'],a:'Choisir votre profil.'},
+{t:'Ouvrir l\'enveloppe',s:'Une démarche en ligne d\'une vingtaine de minutes.',p:['Préparez vos documents avant de commencer et comparez deux ou trois offres sur les frais.'],a:'Suivre la liste et cocher chaque étape.'},
+{t:'Le versement programmé',s:'L\'étape la plus importante du parcours.',p:['Comme pour le livret, programmez un versement automatique vers votre enveloppe juste après votre salaire. La régularité compte davantage que le moment.'],a:'Programmer le versement, puis renseigner la date et le montant.'},
+{t:'Bilan de la semaine 3',s:'Votre épargne fonctionne seule.',p:['Réserve de sécurité, enveloppe ouverte, versement programmé : l\'essentiel est en place.'],a:'Relire votre bilan.'},
+// Semaine 4 · Tenir dans la durée
+{t:'Les baisses de marché',s:'Décider à froid de ce que vous ferez.',p:['En 2008 et en 2020, les actions mondiales ont baissé de plus de 30 %. Les investisseurs qui ont vendu ont rendu leurs pertes définitives ; ceux qui ont poursuivi leurs versements ont acheté à prix réduit.','Les performances passées ne préjugent pas des performances futures. Une règle écrite à l\'avance limite les décisions prises sous le coup de l\'émotion.'],a:'Rédiger votre règle de conduite.'},
+{t:'Augmenter de 10 €',s:'Un ajustement presque invisible.',p:['Une hausse de 10 € par mois a peu d\'effet sur votre budget, mais un effet mesurable sur votre âge de liberté.'],a:'Augmenter votre versement de 10 € si vous le pouvez.'},
+{t:'Les revenus exceptionnels',s:'Primes, 13e mois, remboursements.',p:['Décidez maintenant de la part que vous mettrez de côté, avant que l\'argent n\'arrive. Une règle fixée à l\'avance est plus facile à respecter.'],a:'Fixer votre règle pour les revenus exceptionnels.'},
+{t:'La fiscalité',s:'À partir de quand chaque enveloppe devient avantageuse.',p:['Retenez surtout les durées de détention. Les règles fiscales évoluent : vérifiez toujours les conditions en vigueur avant une décision importante.'],a:'Lire le tableau.'},
+{t:'Épargner pour ses enfants',s:'Les options possibles.',p:['Livret au nom de l\'enfant, assurance-vie, ou simplement un effort plus important sur votre propre épargne : chaque option a ses règles. Votre propre sécurité reste la priorité.'],a:'Indiquer si c\'est un sujet pour vous.'},
+{t:'Votre plan',s:'Vos décisions réunies sur une page.',p:['Ce document rassemble tout ce que vous avez décidé pendant le parcours. Conservez-le et relisez-le une fois par an.'],a:'Imprimer ou enregistrer votre plan.'},
+{t:'Votre bilan annuel',s:'Trente minutes par an.',p:['Une fois par an : vérifier votre réserve, ajuster votre versement si vos revenus ont évolué, relire votre règle en cas de baisse.'],a:'Choisir la date de votre bilan annuel.'},
+{t:'Fin du parcours',s:'Votre épargne est en place.',p:['Vous avez réalisé les 30 étapes. Votre récapitulatif est prêt.'],a:'Valider la dernière étape.'}];
+const W=[['Semaine 1 · Faire le point',1,7],['Semaine 2 · Se protéger',8,14],['Semaine 3 · Investir',15,22],['Semaine 4 · Tenir dans la durée',23,30]];
 
-// ---- Réponses de l'abonné (gardées dans son navigateur)
-const DEF={name:'',age:35,rev:2800,cap:5000,dep:null,cuts:[['',''],['',''],['','']],men:0,cred:0,liv:0,has:{a:false,l:false,p:false},vday:'2',vamt:'',pens:null,flags:[0,0,0,0],errs:[0,0,0,0,0],q:['','',''],fee:2,quiz:'',prof:'',open:[0,0,0,0,0],eday:'3',eamt:'',rule:'',plus10:false,bonus:50,kids:'',bilan:'',start:null};
+const DEF={name:'',age:35,rev:2800,cap:5000,dep:null,cuts:[['',''],['',''],['','']],men:0,cred:0,liv:0,has:{a:false,l:false,p:false},vday:'2',vamt:'',pens:null,flags:[0,0,0,0],errs:[0,0,0,0,0],q:['','',''],fee:2,quiz:'',prof:'',open:[0,0,0,0,0],eday:'3',eamt:'',rule:'',plus10:false,bonus:50,kids:'',bilan:''};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF),day=1,view=1;
-try{const x=JSON.parse(localStorage.getItem('libre-a-defi2')||'null');if(x){S={...S,...x.S};day=x.day||1}}catch(e){}
-view=Math.min(day,30);
-function save(){try{localStorage.setItem('libre-a-defi2',JSON.stringify({S,day}))}catch(e){}}
+try{const x=JSON.parse(localStorage.getItem('libre-a-espace')||'null');if(x){S={...S,...x.S};day=x.day||1}}catch(e){}
+view=Math.min(day,31);
+function save(){try{localStorage.setItem('libre-a-espace',JSON.stringify({S,day}))}catch(e){}}
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
 const ym=m=>{const y=Math.floor(m/12),mo=m%12;return y?`${y} an${y>1?'s':''}${mo?` et ${mo} mois`:''}`:`${mo} mois`};
 const yam=a=>`${Math.floor(a/12)} ans${a%12?` et ${a%12} mois`:''}`;
-const NOM={prudent:.04,equilibre:.06,dynamique:.07},DD={prudent:12,equilibre:24,dynamique:34};
+const NOM={prudent:.04,equilibre:.06,dynamique:.07},DD={prudent:12,equilibre:24,dynamique:34},PN={prudent:'Prudent',equilibre:'Équilibré',dynamique:'Dynamique'};
 const cutsTotal=()=>S.cuts.reduce((t,c)=>t+(+c[1]||0),0);
 const men=()=>(+S.men||0)+(S.plus10?10:0);
 const need=()=>S.dep?+S.dep:S.rev*.75;
-// Même modèle que le site : inflation 2 %, besoin = dépenses réelles si connues (sinon 75 % du revenu), pension = relevé si connu (sinon 60 % du revenu)
+// Modèle identique au site : inflation 2 %/an, besoin = dépenses réelles si connues (sinon 75 % du revenu), pension = estimation si connue (sinon 60 % du revenu), capital consommé jusqu'à 90 ans
 function freeAge(m){const nom=NOM[S.prof]||.04,r=(1+nom)/1.02-1,rm=(1+r)**(1/12);
   const nd=need()*12,pen=(S.pens?+S.pens:S.rev*.6)*12,age=+S.age||35;let c=+S.cap||0;
   for(let k=0;k<Math.max(0,(64-age)*12);k++){const a=age+k/12;let pv=0;for(let y=0;a+y<90;y++)pv+=(a+y<64?nd:Math.max(0,nd-pen))/(1+r)**y;if(c>=pv)return age*12+k;c=c*rm+m}
   return 64*12}
-// ---- Petits éléments de formulaire
 const num=(k,l,ph='')=>`<label>${l}<input type="number" inputmode="numeric" min="0" data-k="${k}" value="${S[k]??''}" placeholder="${esc(ph)}"></label>`;
 const chk=(arr,i,l)=>`<label class="chk full"><input type="checkbox" data-a="${arr}" data-i="${i}" ${S[arr][i]?'checked':''}> <span>${l}</span></label>`;
 const radio=(qi,opts)=>opts.map(([v,l])=>`<label class="chk"><input type="radio" name="q${qi}" data-q="${qi}" value="${v}" ${S.q[qi]===v?'checked':''}> ${l}</label>`).join('');
@@ -235,103 +234,97 @@ const days28=sel=>Array.from({length:28},(_,i)=>`<option ${+sel===i+1?'selected'
 const C5={m:100,a:30,b:40};
 const fvAt=(m,years,r=.06)=>{const n=Math.max(0,years*12),i=(1+r)**(1/12)-1;return m*((1+i)**n-1)/i};
 const F={
-1:()=>`<div class="fl"><label class="full">Ton prénom (facultatif)<input type="text" data-k="name" value="${esc(S.name)}" autocomplete="given-name"></label>${num('age','Ton âge')}${num('rev','Revenu net / mois (€)')}${num('cap','Déjà épargné (€)')}</div>`,
+1:()=>`<div class="fl"><label class="full">Prénom (facultatif)<input type="text" data-k="name" value="${esc(S.name)}" autocomplete="given-name"></label>${num('age','Âge')}${num('rev','Revenu net mensuel (€)')}${num('cap','Épargne actuelle (€)')}</div>`,
 2:()=>`<div class="fl">${num('dep','Dépenses du mois dernier (€)','ex. 2 100')}</div>`,
-3:()=>`<div class="fl">${S.cuts.map((c,i)=>`<label>Dépense ${i+1}<input type="text" data-c="${i}" data-j="0" value="${esc(c[0])}" placeholder="${['ex. abonnement vidéo','ex. forfait mobile','ex. assurance auto'][i]}"></label><label>Économie / mois (€)<input type="number" min="0" inputmode="numeric" data-c="${i}" data-j="1" value="${esc(c[1])}"></label>`).join('')}</div>`,
-4:()=>`<div class="fl"><label class="rng">Je mets de côté chaque mois : <b id="mv">${eur(men())}</b><input type="range" min="0" max="600" step="10" data-k="men" value="${S.men}"></label></div>`,
-5:()=>`<div class="fl"><label class="rng">Chaque mois : <b id="c5v">${eur(C5.m)}</b><input type="range" min="25" max="500" step="25" data-c5="m" value="${C5.m}"></label><label>Commencer à<input type="number" min="18" max="60" data-c5="a" value="${C5.a}"></label><label>ou à<input type="number" min="18" max="63" data-c5="b" value="${C5.b}"></label></div><button type="button" class="shr" id="shr">Copier pour partager</button>`,
-6:()=>`<div class="fl">${num('cred','Crédits à plus de 5 % restant à rembourser (€)','0 si aucun')}</div>`,
+3:()=>`<div class="fl">${S.cuts.map((c,i)=>`<label>Dépense ${i+1}<input type="text" data-c="${i}" data-j="0" value="${esc(c[0])}" placeholder="${['ex. abonnement vidéo','ex. forfait mobile','ex. assurance auto'][i]}"></label><label>Gain mensuel (€)<input type="number" min="0" inputmode="numeric" data-c="${i}" data-j="1" value="${esc(c[1])}"></label>`).join('')}</div>`,
+4:()=>`<div class="fl"><label class="rng">Montant mensuel : <b id="mv">${eur(men())}</b><input type="range" min="0" max="600" step="10" data-k="men" value="${S.men}"></label></div>`,
+5:()=>`<div class="fl"><label class="rng">Versement mensuel : <b id="c5v">${eur(C5.m)}</b><input type="range" min="25" max="500" step="25" data-c5="m" value="${C5.m}"></label><label>Début à (âge)<input type="number" min="18" max="60" data-c5="a" value="${C5.a}"></label><label>ou à (âge)<input type="number" min="18" max="63" data-c5="b" value="${C5.b}"></label></div>`,
+6:()=>`<div class="fl">${num('cred','Restant dû sur les crédits à plus de 5 % (€)','0 si aucun')}</div>`,
 7:()=>'',
-8:()=>`<div class="fl">${num('liv','Déjà disponible sur tes livrets (€)')}</div>`,
+8:()=>`<div class="fl">${num('liv','Disponible sur vos livrets (€)')}</div>`,
 9:()=>`<div class="fl"><label class="chk"><input type="checkbox" data-h="a" ${S.has.a?'checked':''}> Livret A</label><label class="chk"><input type="checkbox" data-h="l" ${S.has.l?'checked':''}> LDDS</label><label class="chk"><input type="checkbox" data-h="p" ${S.has.p?'checked':''}> LEP</label></div>`,
-10:()=>`<div class="fl"><label>Jour du virement<select data-k="vday">${days28(S.vday)}</select></label>${num('vamt','Montant vers le livret (€/mois)',String(S.men||''))}</div>`,
-11:()=>`<div class="fl">${num('pens','Retraite estimée (€/mois net)','vide si tu ne sais pas')}</div>`,
-12:()=>`<div class="fl">${[['On te promet un rendement élevé et sans risque.','Ça n\'existe pas : plus de rendement veut toujours dire plus de risque.'],['On te presse : « offre limitée », « décide aujourd\'hui ».','Un vrai placement attend une semaine.'],['On te contacte en premier : appel, réseau social, messagerie.','Les vrais professionnels ne démarchent pas comme ça.'],['On te demande un virement vers un compte à l\'étranger ou en crypto.','C\'est le signal le plus fréquent des escroqueries.']].map(([a,b],i)=>chk('flags',i,`<b>${a}</b> ${b}`)).join('')}</div>`,
-13:()=>`<div class="fl">${['Ne pas avoir d\'épargne de sécurité, et devoir vendre au pire moment.','Garder tout son argent sur un compte courant qui ne rapporte rien.','Acheter un placement parce qu\'il a beaucoup monté.','Vendre en panique quand les marchés baissent.','Payer des frais élevés sans le savoir.'].map((t,i)=>chk('errs',i,t)).join('')}</div>`,
+10:()=>`<div class="fl"><label>Jour du virement<select data-k="vday">${days28(S.vday)}</select></label>${num('vamt','Montant mensuel vers le livret (€)',String(S.men||''))}</div>`,
+11:()=>`<div class="fl">${num('pens','Retraite estimée (€ net par mois)','laisser vide si inconnue')}</div>`,
+12:()=>`<div class="fl">${[['Un rendement élevé sans risque.','Cela n\'existe pas : plus de rendement implique toujours plus de risque.'],['Une pression pour décider vite.','« Offre limitée », « dernière chance » : un placement sérieux peut attendre une semaine.'],['Un premier contact non sollicité.','Appel, réseau social, messagerie : les professionnels autorisés ne démarchent pas ainsi.'],['Un virement vers l\'étranger ou en cryptomonnaie.','C\'est le signal le plus fréquent des escroqueries.']].map(([a,b],i)=>chk('flags',i,`<b>${a}</b>${b}`)).join('')}</div>`,
+13:()=>`<div class="fl">${['Investir sans réserve de sécurité, et devoir vendre au mauvais moment.','Laisser son épargne sur un compte courant non rémunéré.','Acheter un placement parce qu\'il a beaucoup progressé.','Vendre pendant une baisse de marché.','Payer des frais élevés sans les connaître.'].map((t,i)=>chk('errs',i,t)).join('')}</div>`,
 14:()=>'',
-15:()=>`<div class="tbl"><table><thead><tr><th></th><th>PEA</th><th>Assurance-vie</th><th>PER</th></tr></thead><tbody><tr><th>Pour quoi</th><td>Actions européennes et fonds indiciels éligibles</td><td>Tout projet, et la transmission</td><td>La retraite</td></tr><tr><th>Ton argent</th><td>Disponible, mais un retrait avant 5 ans clôture le plan</td><td>Disponible à tout moment</td><td>Bloqué jusqu'à la retraite, sauf cas prévus (achat de la résidence principale, accidents de la vie)</td></tr><tr><th>Avantage</th><td>Après 5 ans, gains exonérés d'impôt sur le revenu</td><td>Après 8 ans, abattement sur les gains retirés</td><td>Versements déductibles de ton revenu imposable, dans une limite</td></tr><tr><th>Plafond</th><td>150 000 € de versements</td><td>Aucun</td><td>Selon tes revenus</td></tr></tbody></table></div>`,
-16:()=>`<div class="fl"><p class="qq full">1. Cet argent, c'est surtout pour…</p>${radio(0,[['ret','ma retraite'],['proj','un projet dans plus de 5 ans'],['any','je ne sais pas encore']])}<p class="qq full">2. Pourrais-tu en avoir besoin avant 5 ans ?</p>${radio(1,[['y','oui, peut-être'],['n','non']])}<p class="qq full">3. Tu paies de l'impôt sur le revenu ?</p>${radio(2,[['hi','oui, pas mal'],['lo','un peu ou pas du tout']])}</div>`,
+15:()=>`<div class="tbl"><table><thead><tr><th></th><th>PEA</th><th>Assurance-vie</th><th>PER</th></tr></thead><tbody><tr><th>Usage</th><td>Actions européennes et fonds indiciels éligibles</td><td>Tout projet, transmission</td><td>Retraite</td></tr><tr><th>Disponibilité</th><td>Disponible ; un retrait avant 5 ans clôture le plan</td><td>Disponible à tout moment</td><td>Bloqué jusqu'à la retraite, sauf cas prévus (résidence principale, accidents de la vie)</td></tr><tr><th>Avantage</th><td>Après 5 ans, gains exonérés d'impôt sur le revenu</td><td>Après 8 ans, abattement sur les gains retirés</td><td>Versements déductibles du revenu imposable, dans une limite</td></tr><tr><th>Plafond</th><td>150 000 € de versements</td><td>Aucun</td><td>Selon les revenus</td></tr></tbody></table></div>`,
+16:()=>`<div class="fl"><p class="qq">1. Cette épargne est destinée principalement à…</p>${radio(0,[['ret','la retraite'],['proj','un projet à plus de 5 ans'],['any','pas encore défini']])}<p class="qq">2. Pourriez-vous en avoir besoin dans les 5 ans ?</p>${radio(1,[['y','Oui, peut-être'],['n','Non']])}<p class="qq">3. Votre taux d'imposition</p>${radio(2,[['hi','Élevé'],['lo','Faible ou nul']])}</div>`,
 17:()=>`<div class="fl"><label class="rng">Frais annuels totaux : <b id="fv">${String(S.fee).replace('.',',')} %</b><input type="range" min="0.2" max="3" step="0.1" data-k="fee" value="${S.fee}"></label></div>`,
-18:()=>`<div class="fl"><p class="qq full">Un fonds indiciel « actions monde », c'est…</p>${[['a','une action d\'une seule grande entreprise'],['b','un panier de centaines d\'entreprises de nombreux pays'],['c','un placement garanti qui ne peut pas baisser']].map(([v,l])=>`<label class="chk full"><input type="radio" name="quiz" data-quiz value="${v}" ${S.quiz===v?'checked':''}> ${l}</label>`).join('')}</div>`,
+18:()=>`<div class="fl"><p class="qq">Un fonds indiciel « actions monde », c'est…</p>${[['a','l\'action d\'une seule grande entreprise'],['b','un panier de centaines d\'entreprises de nombreux pays'],['c','un placement garanti qui ne peut pas baisser']].map(([v,l])=>`<label class="chk full"><input type="radio" name="quiz" data-quiz value="${v}" ${S.quiz===v?'checked':''}> ${l}</label>`).join('')}</div>`,
 19:()=>`<div class="fl">${seg('prof',[['prudent','Prudent','4 %/an'],['equilibre','Équilibré','6 %/an'],['dynamique','Dynamique','7 %/an']])}</div>`,
-20:()=>`<div class="fl">${['Une pièce d\'identité en cours de validité','Un justificatif de domicile de moins de 3 mois','Ton RIB','J\'ai comparé les frais de 2 ou 3 offres','Mon enveloppe est ouverte'].map((t,i)=>chk('open',i,t)).join('')}</div>`,
-21:()=>`<div class="fl"><label>Jour du versement<select data-k="eday">${days28(S.eday)}</select></label>${num('eamt','Montant vers l\'enveloppe (€/mois)',String(men()||''))}</div>`,
+20:()=>`<div class="fl">${['Pièce d\'identité en cours de validité','Justificatif de domicile de moins de 3 mois','RIB','Frais de 2 ou 3 offres comparés','Enveloppe ouverte'].map((t,i)=>chk('open',i,t)).join('')}</div>`,
+21:()=>`<div class="fl"><label>Jour du versement<select data-k="eday">${days28(S.eday)}</select></label>${num('eamt','Montant mensuel vers l\'enveloppe (€)',String(men()||''))}</div>`,
 22:()=>'',
-23:()=>`<div class="fl"><label class="full">Ma règle si les marchés chutent<input type="text" data-k="rule" value="${esc(S.rule)}" placeholder="ex. Je ne vends pas, je continue mes versements"></label></div>`,
-24:()=>`<div class="fl"><label class="chk full"><input type="checkbox" data-k10 ${S.plus10?'checked':''}> J'augmente mon virement de 10 € par mois</label></div>`,
-25:()=>`<div class="fl"><label class="rng">Part de chaque prime mise de côté : <b id="bv">${S.bonus} %</b><input type="range" min="0" max="100" step="10" data-k="bonus" value="${S.bonus}"></label></div>`,
-26:()=>`<div class="tbl"><table><thead><tr><th></th><th>Quand c'est avantageux</th><th>À retenir</th></tr></thead><tbody><tr><th>Livrets réglementés</th><td>Tout de suite</td><td>Intérêts sans impôt ni prélèvements sociaux</td></tr><tr><th>PEA</th><td>Après 5 ans</td><td>Gains exonérés d'impôt sur le revenu ; les prélèvements sociaux restent dus</td></tr><tr><th>Assurance-vie</th><td>Après 8 ans</td><td>Abattement annuel sur les gains retirés : 4 600 € pour une personne seule, 9 200 € pour un couple</td></tr><tr><th>PER</th><td>À la sortie, à la retraite</td><td>Versements déduits de ton revenu imposable aujourd'hui, imposés à la sortie</td></tr></tbody></table></div>`,
-27:()=>`<div class="fl">${seg('kids',[['now','Maintenant'],['later','Plus tard'],['no','Pas pour moi']])}</div>`,
-28:()=>`<div class="plan1" id="plan1"></div><button type="button" class="shr" id="prt">Imprimer ou enregistrer en PDF</button>`,
-29:()=>`<div class="fl"><label>Date de mon bilan annuel<input type="date" data-k="bilan" value="${esc(S.bilan)}"></label></div>`,
+23:()=>`<div class="fl"><label class="full">Votre règle en cas de baisse<input type="text" data-k="rule" value="${esc(S.rule)}" placeholder="ex. Je ne vends pas et je maintiens mes versements"></label></div>`,
+24:()=>`<div class="fl"><label class="chk full"><input type="checkbox" data-k10 ${S.plus10?'checked':''}> J'augmente mon versement de 10 € par mois</label></div>`,
+25:()=>`<div class="fl"><label class="rng">Part épargnée des revenus exceptionnels : <b id="bv">${S.bonus} %</b><input type="range" min="0" max="100" step="10" data-k="bonus" value="${S.bonus}"></label></div>`,
+26:()=>`<div class="tbl"><table><thead><tr><th></th><th>Avantageux à partir de</th><th>À retenir</th></tr></thead><tbody><tr><th>Livrets réglementés</th><td>Immédiatement</td><td>Intérêts exonérés d'impôt et de prélèvements sociaux</td></tr><tr><th>PEA</th><td>5 ans</td><td>Gains exonérés d'impôt sur le revenu ; prélèvements sociaux dus</td></tr><tr><th>Assurance-vie</th><td>8 ans</td><td>Abattement annuel sur les gains retirés : 4 600 € (personne seule), 9 200 € (couple)</td></tr><tr><th>PER</th><td>La retraite</td><td>Versements déduits du revenu imposable, imposés à la sortie</td></tr></tbody></table></div>`,
+27:()=>`<div class="fl">${seg('kids',[['now','Maintenant'],['later','Plus tard'],['no','Non concerné']])}</div>`,
+28:()=>`<div class="plan1" id="plan1"></div><button type="button" class="done ghost" id="prt">Imprimer ou enregistrer en PDF</button>`,
+29:()=>`<div class="fl"><label>Date du bilan annuel<input type="date" data-k="bilan" value="${esc(S.bilan)}"></label></div>`,
 30:()=>''};
-// ---- Retour immédiat sous les champs
 const R={
-1:()=>`Sans épargne, tu serais libre à <b>${yam(freeAge(0))}</b>. C'est ton point de départ.`,
-2:()=>S.dep?(S.rev-S.dep>0?`Il te reste <b>${eur(S.rev-S.dep)}</b> par mois après tes dépenses.`:`Tes dépenses dépassent ton revenu : on commence par là, sans culpabiliser.`):'Un ordre de grandeur suffit.',
-3:()=>`Économies trouvées : <b>${eur(cutsTotal())} par mois</b>, soit ${eur(cutsTotal()*12)} par an.`,
-4:()=>{const a=freeAge(men()),g=freeAge(0)-a;return g>0?`Avec ${eur(men())} par mois : libre à <b>${yam(a)}</b>, soit <b>${ym(g)}</b> de gagnés.`:`Avec ${eur(men())} par mois, ta retraite sera plus confortable. Augmente un peu pour voir le soleil se lever.`},
-5:()=>{const A=fvAt(C5.m,64-C5.a),B=fvAt(C5.m,64-C5.b),pa=C5.m*12*Math.max(0,64-C5.a),pb=C5.m*12*Math.max(0,64-C5.b);return `<div class="cmp"><div class="cc"><span>Dès ${C5.a} ans</span><b>${eur(A)}</b><small>${eur(pa)} versés</small></div><div class="cc"><span>Dès ${C5.b} ans</span><b>${eur(B)}</b><small>${eur(pb)} versés</small></div></div>${A>B?`Commencer ${Math.abs(C5.b-C5.a)} ans plus tôt donne <b>${eur(A-B)} de plus</b> à 64 ans, pour ${eur(pa-pb)} versés en plus.`:'Choisis un âge de départ plus jeune pour voir l\'effet.'}<br><small>Simulation à 6 %/an avant inflation, jusqu'à 64 ans.</small>`},
-6:()=>+S.cred>0?`Priorité : rembourser ces <b>${eur(S.cred)}</b> avant d'investir. C'est un gain garanti.`:`Aucun crédit cher : tu peux passer à la suite.`,
-7:()=>{const g=freeAge(0)-freeAge(men());return `Jour 1 : libre à <b>${yam(freeAge(0))}</b>. Aujourd'hui : <b>${yam(freeAge(men()))}</b>.${g>0?` Déjà <b>${ym(g)}</b> de gagnés.`:''} Épargne prévue : <b>${eur(men())} par mois</b>${cutsTotal()?`, dont ${eur(cutsTotal())} trouvés sans te priver`:''}.`},
-8:()=>{const lo=need()*3,mi=lo-(+S.liv||0);return `Ton matelas : <b>${eur(lo)}</b> (3 mois) à ${eur(need()*6)} (6 mois). ${mi>0?`Il te manque <b>${eur(mi)}</b>.`:'<b>Il est déjà plein.</b>'}`},
-9:()=>{const n=Object.values(S.has).filter(Boolean).length;return n?`Tu as ${n} livret${n>1?'s':''} : pas besoin d'en ouvrir un nouveau pour commencer.`:'Aucun livret pour l\'instant : un Livret A s\'ouvre en quelques minutes dans ta banque.'},
-10:()=>{const v=+S.vamt||men(),mi=need()*3-(+S.liv||0);return v>0&&mi>0?`Le ${S.vday} de chaque mois, ${eur(v)} partent vers ton livret. Matelas plein dans <b>${Math.ceil(mi/v)} mois</b>.`:`Ton virement part le ${S.vday} de chaque mois.`},
-11:()=>S.pens?`Ton âge de liberté est maintenant calculé avec <b>ta vraie retraite</b> : ${yam(freeAge(men()))}.`:'Sans estimation, on garde l\'hypothèse de 60 % de ton revenu.',
-12:()=>{const n=S.flags.filter(Boolean).length;return n===4?'<b>Tu connais les 4 signaux.</b> Au moindre doute : liste noire de l\'AMF.':`${n} signal${n>1?'s':''} sur 4 lu${n>1?'s':''}.`},
-13:()=>{const n=S.errs.filter(Boolean).length;return n?`${n} erreur${n>1?'s':''} déjà faite${n>1?'s':''} : tout le monde passe par là. Le défi corrige déjà la plupart.`:'Aucune ? Bravo. Garde la liste en tête.'},
-14:()=>{const lo=need()*3,have=+S.liv||0,p=Math.min(100,Math.round(have/lo*100)||0);return `Ton matelas est rempli à <b>${p} %</b> (${eur(have)} sur ${eur(lo)}).${S.pens?` Ta vraie retraite estimée : <b>${eur(S.pens)} par mois</b>.`:''}`},
-15:()=>'Le PEA est fait pour les actions sur le long terme, l\'assurance-vie pour la souplesse, le PER pour la retraite.',
-16:()=>{const[a,b,c]=S.q;if(!a||!b||!c)return 'Réponds aux 3 questions.';if(b==='y')return 'Avant 5 ans, cet argent a sa place sur un <b>livret</b> : les placements en actions peuvent baisser au mauvais moment.';const p=[];if(a==='ret'&&c==='hi')p.push('le <b>PER</b>, dont l\'avantage fiscal compte surtout si tu paies pas mal d\'impôt');p.push('le <b>PEA</b>, pour des actions sur le long terme');if(a!=='ret')p.push('l\'<b>assurance-vie</b>, si tu veux pouvoir retirer à tout moment');return `Pistes à explorer : ${p.join(' ; ')}. C'est une piste générale, pas un conseil personnalisé.`},
-17:()=>{const m=men()||100,lo=fvAt(m,20,.06-.002),hi=fvAt(m,20,.06-S.fee/100);return `Sur 20 ans à ${eur(m)} par mois (6 %/an avant frais) : <b>${eur(lo)}</b> avec 0,2 % de frais, <b>${eur(hi)}</b> avec ${String(S.fee).replace('.',',')} %. Différence : <b>${eur(lo-hi)}</b>.`},
-18:()=>!S.quiz?'':S.quiz==='b'?'<b>Exact.</b> Et comme il suit un indice, ses frais sont souvent très bas.':'<b>Pas tout à fait.</b> Un fonds indiciel est un panier de centaines d\'entreprises, et sa valeur peut baisser.',
-19:()=>S.prof?`Avec ce profil : libre à <b>${yam(freeAge(men()))}</b>. Au pire moment, 10 000 € auraient pu baisser d'environ <b>${eur(DD[S.prof]*100)}</b>.`:'Choisis le profil qui te laisse dormir tranquille.',
-20:()=>{const n=S.open.filter(Boolean).length;return n===5?'<b>Ton enveloppe est ouverte.</b> Demain, on la remplit automatiquement.':`${n} étape${n>1?'s':''} sur 5.`},
-21:()=>{const v=+S.eamt||men();return v?`Le ${S.eday} de chaque mois, <b>${eur(v)}</b> partent vers ton enveloppe. Sur 20 ans à 6 %/an, ça ferait environ <b>${eur(fvAt(v,20))}</b>.`:'Choisis un montant, même petit.'},
-22:()=>{const g=freeAge(0)-freeAge(men());return `Ton âge de liberté : <b>${yam(freeAge(men()))}</b>${g>0?`, soit <b>${ym(g)}</b> de gagnés depuis le jour 1`:''}.`},
-23:()=>{const d=DD[S.prof]||24;return `Avec ton profil, une crise comme 2008 aurait pu faire baisser 10 000 € d'environ <b>${eur(d*100)}</b> à un moment. ${S.rule?`Ta règle : « ${esc(S.rule)} ».`:'Écris ta règle : tu la reliras le jour où ça arrive.'}`},
-24:()=>{const g=freeAge(men()-(S.plus10?10:0))-freeAge(men()+(S.plus10?0:10));return S.plus10?`C'est noté : ${eur(men())} par mois.${g>0?` Gain : <b>${ym(g)}</b>.`:''}`:(g>0?`+10 € par mois te feraient gagner <b>${ym(g)}</b>.`:'+10 € par mois, c\'est 2 400 € de plus versés en 20 ans.')},
-25:()=>`Sur une prime de 1 000 €, <b>${eur(10*S.bonus)}</b> pour plus tard, ${eur(1000-10*S.bonus)} pour te faire plaisir.`,
-26:()=>'L\'essentiel : plus tu gardes longtemps, plus la fiscalité devient douce.',
-27:()=>({now:'Noté. Pense à garder ta propre épargne en priorité.',later:'Noté : on en reparlera dans un point du mois.',no:'Noté. Ton plan reste centré sur toi.'})[S.kids]||'',
+1:()=>`Sans épargne supplémentaire, votre âge de liberté est estimé à <b>${yam(freeAge(0))}</b>. C'est votre référence.`,
+2:()=>S.dep?(S.rev-S.dep>0?`Après vos dépenses, il reste <b>${eur(S.rev-S.dep)}</b> par mois.`:`Vos dépenses dépassent votre revenu. La priorité est de rééquilibrer le budget.`):'',
+3:()=>cutsTotal()?`Économies identifiées : <b>${eur(cutsTotal())} par mois</b>, soit ${eur(cutsTotal()*12)} par an.`:'',
+4:()=>{const a=freeAge(men()),g=freeAge(0)-a;return men()?(g>0?`Avec ${eur(men())} par mois : âge de liberté estimé à <b>${yam(a)}</b>, soit <b>${ym(g)}</b> plus tôt.`:`Avec ${eur(men())} par mois, l'effet porte sur le niveau de vie à la retraite plutôt que sur l'âge.`):''},
+5:()=>{const A=fvAt(C5.m,64-C5.a),B=fvAt(C5.m,64-C5.b),pa=C5.m*12*Math.max(0,64-C5.a),pb=C5.m*12*Math.max(0,64-C5.b);return `<div class="cmp"><div class="cc"><span>Début à ${C5.a} ans</span><b class="num">${eur(A)}</b><small>${eur(pa)} versés</small></div><div class="cc"><span>Début à ${C5.b} ans</span><b class="num">${eur(B)}</b><small>${eur(pb)} versés</small></div></div>${A>B?`Commencer ${Math.abs(C5.b-C5.a)} ans plus tôt représente <b>${eur(A-B)}</b> de plus à 64 ans, pour ${eur(pa-pb)} de versements supplémentaires.`:'Choisissez un âge de début plus jeune pour voir l\'écart.'}<br><small>Hypothèse : 6 %/an avant inflation, jusqu'à 64 ans.</small>`},
+6:()=>+S.cred>0?`Priorité : rembourser ces <b>${eur(S.cred)}</b> avant d'investir.`:`Aucun crédit coûteux : vous pouvez passer à l'étape suivante.`,
+7:()=>{const g=freeAge(0)-freeAge(men());return `Âge de liberté : <b>${yam(freeAge(0))}</b> au départ, <b>${yam(freeAge(men()))}</b> aujourd'hui${g>0?` (${ym(g)} plus tôt)`:''}. Épargne prévue : <b>${eur(men())} par mois</b>${cutsTotal()?`, dont ${eur(cutsTotal())} d'économies identifiées`:''}.`},
+8:()=>{const lo=need()*3,mi=lo-(+S.liv||0);return `Réserve cible : <b>${eur(lo)}</b> (3 mois) à ${eur(need()*6)} (6 mois). ${mi>0?`Montant manquant : <b>${eur(mi)}</b>.`:'<b>Votre réserve est constituée.</b>'}`},
+9:()=>{const n=Object.values(S.has).filter(Boolean).length;return n?`${n} livret${n>1?'s':''} déjà ouvert${n>1?'s':''} : inutile d'en ouvrir un nouveau pour commencer.`:'Aucun livret pour l\'instant. Un Livret A s\'ouvre en quelques minutes auprès de votre banque.'},
+10:()=>{const v=+S.vamt||men(),mi=need()*3-(+S.liv||0);return v>0&&mi>0?`${eur(v)} le ${S.vday} de chaque mois : réserve constituée dans environ <b>${Math.ceil(mi/v)} mois</b>.`:`Virement programmé le ${S.vday} de chaque mois.`},
+11:()=>S.pens?`Le calcul utilise désormais votre estimation. Âge de liberté : <b>${yam(freeAge(men()))}</b>.`:'Sans estimation, l\'hypothèse de 60 % du revenu est conservée.',
+12:()=>{const n=S.flags.filter(Boolean).length;return n===4?'<b>Les quatre signaux sont acquis.</b> En cas de doute, consultez les listes noires de l\'AMF.':n?`${n} sur 4.`:''},
+13:()=>{const n=S.errs.filter(Boolean).length;return n?`${n} erreur${n>1?'s':''} identifiée${n>1?'s':''}. Les étapes du parcours en corrigent la plupart.`:''},
+14:()=>{const lo=need()*3,have=+S.liv||0,p=Math.min(100,Math.round(have/lo*100)||0);return `Réserve de sécurité : <b>${p} %</b> constituée (${eur(have)} sur ${eur(lo)}).${S.pens?` Retraite estimée : <b>${eur(S.pens)} par mois</b>.`:''}`},
+15:()=>'En résumé : le PEA pour les actions sur le long terme, l\'assurance-vie pour la souplesse, le PER pour la retraite.',
+16:()=>{const[a,b,c]=S.q;if(!a||!b||!c)return '';if(b==='y')return 'Une somme susceptible d\'être utilisée dans les 5 ans a sa place sur un <b>livret</b> : les placements en actions peuvent baisser au mauvais moment.';const p=[];if(a==='ret'&&c==='hi')p.push('le <b>PER</b>, dont l\'avantage fiscal est d\'autant plus intéressant que votre taux d\'imposition est élevé');p.push('le <b>PEA</b>, pour des actions sur le long terme');if(a!=='ret')p.push('l\'<b>assurance-vie</b>, pour pouvoir retirer à tout moment');return `Pistes à étudier : ${p.join(' ; ')}.<br><small>Orientation générale, pas un conseil personnalisé.</small>`},
+17:()=>{const m=men()||100,lo=fvAt(m,20,.06-.002),hi=fvAt(m,20,.06-S.fee/100);return `${eur(m)} par mois pendant 20 ans (6 %/an avant frais) : <b>${eur(lo)}</b> avec 0,2 % de frais, <b>${eur(hi)}</b> avec ${String(S.fee).replace('.',',')} %. Écart : <b>${eur(lo-hi)}</b>.`},
+18:()=>!S.quiz?'':S.quiz==='b'?'<b>Exact.</b> Comme il suit un indice, ses frais sont généralement bas.':'<b>Non.</b> Un fonds indiciel regroupe des centaines d\'entreprises, et sa valeur peut baisser.',
+19:()=>S.prof?`Profil ${PN[S.prof]} : âge de liberté estimé à <b>${yam(freeAge(men()))}</b>. Dans une crise comme 2008, 10 000 € auraient pu perdre temporairement environ <b>${eur(DD[S.prof]*100)}</b>.`:'',
+20:()=>{const n=S.open.filter(Boolean).length;return n===5?'<b>Enveloppe ouverte.</b> Prochaine étape : le versement programmé.':n?`${n} étape${n>1?'s':''} sur 5.`:''},
+21:()=>{const v=+S.eamt||men();return v?`${eur(v)} le ${S.eday} de chaque mois. Sur 20 ans à 6 %/an, environ <b>${eur(fvAt(v,20))}</b>.`:''},
+22:()=>{const g=freeAge(0)-freeAge(men());return `Âge de liberté estimé : <b>${yam(freeAge(men()))}</b>${g>0?`, soit ${ym(g)} plus tôt qu'au départ`:''}.`},
+23:()=>{const d=DD[S.prof]||24;return `Avec votre profil, une crise comparable à 2008 aurait pu réduire 10 000 € d'environ <b>${eur(d*100)}</b> temporairement.${S.rule?` Votre règle : « ${esc(S.rule)} ».`:''}`},
+24:()=>{const g=freeAge(men()-(S.plus10?10:0))-freeAge(men()+(S.plus10?0:10));return S.plus10?`Versement porté à <b>${eur(men())}</b> par mois.${g>0?` Gain : ${ym(g)}.`:''}`:(g>0?`+10 € par mois avanceraient votre âge de liberté de <b>${ym(g)}</b>.`:'+10 € par mois représentent 2 400 € de versements supplémentaires sur 20 ans.')},
+25:()=>`Sur une prime de 1 000 € : <b>${eur(10*S.bonus)}</b> épargnés, ${eur(1000-10*S.bonus)} disponibles.`,
+26:()=>'Plus la durée de détention est longue, plus la fiscalité est favorable.',
+27:()=>({now:'Noté. Votre propre réserve reste prioritaire.',later:'Noté. Le sujet sera abordé dans un point mensuel.',no:'Noté.'})[S.kids]||'',
 28:()=>'',
-29:()=>S.bilan?`Bilan prévu le <b>${new Date(S.bilan).toLocaleDateString('fr-FR')}</b>. Ajoute-le dans ton agenda.`:'Choisis une date dans environ un an.',
+29:()=>S.bilan?`Bilan prévu le <b>${new Date(S.bilan).toLocaleDateString('fr-FR')}</b>. Pensez à l'ajouter à votre agenda.`:'',
 30:()=>''};
-function plan1(){const el=$('plan1');if(!el)return;const P={prudent:'Prudent',equilibre:'Équilibré',dynamique:'Dynamique'};
-  const rows=[['Mon âge de liberté',yam(freeAge(men()))],['J\'épargne chaque mois',eur(men())],['Mon matelas de sécurité',eur(need()*3)+(S.vamt?` (${eur(+S.vamt)} par mois le ${S.vday})`:'')],['Mon enveloppe',S.eamt?`${eur(+S.eamt)} par mois le ${S.eday}`:'à programmer'],['Mon profil',P[S.prof]||'à choisir'],['Ma règle si ça chute',S.rule||'à écrire'],['Mes primes',`${S.bonus} % de côté`],['Mon bilan annuel',S.bilan?new Date(S.bilan).toLocaleDateString('fr-FR'):'à fixer']];
-  el.innerHTML=`<h3>Mon plan Libre à${S.name?' · '+esc(S.name):''}</h3><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
-function feedback(){const r=$('res');if(!r)return;r.innerHTML=(R[view]||(()=>''))();r.hidden=!r.innerHTML;
-  if(view===5)$('shr').onclick=async()=>{const A=fvAt(C5.m,64-C5.a),B=fvAt(C5.m,64-C5.b);try{await navigator.clipboard.writeText(`${eur(C5.m)} par mois dès ${C5.a} ans : ${eur(A)} à 64 ans. Dès ${C5.b} ans : ${eur(B)}. Commencer tôt change tout. (Libre à, simulation à 6 %/an)`);$('shr').textContent='Copié !'}catch(e){}};
-  if(view===28){plan1();$('prt').onclick=()=>print()}}
-// ---- Ciel
-const SKY=[[0,['#0b1640','#1d2a63','#4a3c7a','#8a5a86']],[.35,['#3b2a6b','#a2477a','#f07a4a','#ffb36b']],[.65,['#ff8a3d','#ffb25a','#ffd98a','#ffe9b8']],[1,['#ffb347','#ffd36b','#ffe7a3','#fff6d8']]];
+function plan1(){const el=$('plan1');if(!el)return;
+  const rows=[['Âge de liberté estimé',yam(freeAge(men()))],['Épargne mensuelle',eur(men())],['Réserve de sécurité',eur(need()*3)+(S.vamt?` (${eur(+S.vamt)} le ${S.vday})`:'')],['Versement sur l\'enveloppe',S.eamt?`${eur(+S.eamt)} le ${S.eday}`:'à programmer'],['Profil',PN[S.prof]||'à choisir'],['Règle en cas de baisse',S.rule||'à rédiger'],['Revenus exceptionnels',`${S.bonus} % épargnés`],['Bilan annuel',S.bilan?new Date(S.bilan).toLocaleDateString('fr-FR'):'à fixer']];
+  el.innerHTML=`<h3>Plan Libre à${S.name?' · '+esc(S.name):''}</h3><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`}
+function feedback(){const r=$('res');if(!r)return;r.innerHTML=(R[view]||(()=>''))();if(view===28){plan1();$('prt').onclick=()=>print()}}
+// En-tête
+const SKY=[[0,['#0b1d2e','#13304a','#24405a']],[.5,['#13304a','#3b4f66','#8a6a5a']],[1,['#1f4a5a','#6b6f6a','#c9925e']]];
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
-function sky(t){let i=0;while(i<SKY.length-2&&t>SKY[i+1][0])i++;const[a,A]=SKY[i],[b,B]=SKY[i+1],k=Math.min(1,Math.max(0,(t-a)/(b-a)));const s=$('top').style;A.forEach((c,j)=>s.setProperty('--s'+(j+1),mix(c,B[j],k)));s.setProperty('--tx',t<.45?'#fff':'#0a2f2b');s.setProperty('--sb',`calc(-62% + ${t*70}%)`)}
+function sky(t){let i=0;while(i<SKY.length-2&&t>SKY[i+1][0])i++;const[a,A]=SKY[i],[b,B]=SKY[i+1],k=Math.min(1,Math.max(0,(t-a)/(b-a)));const s=$('top').style;A.forEach((c,j)=>s.setProperty('--s'+(j+1),mix(c,B[j],k)));s.setProperty('--sb',`calc(-70% + ${t*45}%)`)}
 function top(){const a=freeAge(men()),g=freeAge(0)-a;
-  $('age').innerHTML=Math.floor(a/12)+(a%12?`<small> ans et ${a%12} mois</small>`:'<small> ans</small>');
-  $('gain').innerHTML=g>0?`Tu as gagné <b>${ym(g)}</b> de liberté`:`Point de départ : ${Math.floor(a/12)} ans`;
-  $('day').textContent=day>30?'Défi terminé':`Jour ${day} sur 30`;
-  $('wn').textContent=S.name?`${S.name}, ${S.age} ans`:'Mon défi';$('wi').textContent=(S.name||'?')[0].toUpperCase();
-  sky(Math.min(1,(day-1)/30*.6+Math.min(1,men()/300)*.25+Math.min(1,g/48)*.15));
-  const P={prudent:'Prudent',equilibre:'Équilibré',dynamique:'Dynamique'};
-  const rows=[['Revenu net',S.rev&&eur(S.rev)],['Dépenses / mois',S.dep&&eur(S.dep)],['Économies trouvées',cutsTotal()&&eur(cutsTotal())+'/mois'],['Épargne / mois',men()&&eur(men())],['Crédits chers',+S.cred?eur(S.cred):''],['Matelas visé',S.dep&&eur(S.dep*3)],['Virement livret',day>10&&S.vamt?`${eur(+S.vamt)} le ${S.vday}`:''],['Retraite estimée',S.pens&&eur(S.pens)+'/mois'],['Profil',P[S.prof]],['Virement enveloppe',day>21&&S.eamt?`${eur(+S.eamt)} le ${S.eday}`:'']].filter(r=>r[1]);
-  $('nums').innerHTML=rows.length?rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''):'<span class="empty">Tes réponses s\'afficheront ici au fil du défi.</span>'}
-// ---- Carte du jour
+  $('age').innerHTML=Math.floor(a/12)+`<small> ans${a%12?` et ${a%12} mois`:''}</small>`;
+  $('gain').innerHTML=g>0?`<b>${ym(g)}</b> plus tôt qu'au départ (${yam(freeAge(0))})`:`Point de départ, sans épargne supplémentaire`;
+  $('day').textContent=day>30?'Terminé':`${day} / 30`;$('mo').textContent=eur(men());$('pbar').style.width=Math.min(100,(day-1)/30*100)+'%';
+  $('wn').textContent=S.name||'Mon espace';$('wi').textContent=S.name?S.name[0].toUpperCase():'·';
+  sky(Math.min(1,(day-1)/30*.6+Math.min(1,g/48)*.4));
+  const rows=[['Revenu net',S.rev&&eur(S.rev)],['Dépenses mensuelles',S.dep&&eur(S.dep)],['Économies identifiées',cutsTotal()&&eur(cutsTotal())+' / mois'],['Épargne mensuelle',men()&&eur(men())],['Crédits coûteux',+S.cred?eur(S.cred):''],['Réserve cible',S.dep&&eur(S.dep*3)],['Virement livret',day>10&&S.vamt?`${eur(+S.vamt)} le ${S.vday}`:''],['Retraite estimée',S.pens&&eur(S.pens)+' / mois'],['Profil',PN[S.prof]],['Versement enveloppe',day>21&&S.eamt?`${eur(+S.eamt)} le ${S.eday}`:'']].filter(r=>r[1]);
+  $('nums').innerHTML=rows.length?rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''):'<span class="empty">Vos réponses apparaîtront ici au fil du parcours.</span>'}
 function render(){
   const T=$('today'),g=freeAge(0)-freeAge(men());
-  if(view>30){T.innerHTML=`<span class="lbl">Défi terminé</span><h2>Bravo${S.name?' '+esc(S.name):''}.</h2><p class="subj">30 jours, 30 actions. Ton épargne tourne toute seule.</p><div class="cert"><small>Certificat Libre à</small><b>${g>0?`« J'ai gagné ${ym(g)} de liberté en 30 jours »`:`« J'ai mis mon épargne en route en 30 jours »`}</b><button type="button" id="share">Copier pour partager</button></div><p class="foot">Ton point du mois arrive dans 30 jours.</p>`;
-    $('share').onclick=async()=>{try{await navigator.clipboard.writeText(g>0?`J'ai gagné ${ym(g)} de liberté en 30 jours avec le défi Libre à.`:`J'ai mis mon épargne en route en 30 jours avec le défi Libre à.`);$('share').textContent='Copié !'}catch(e){}}}
-  else{const d=D[view-1],past=view<day;
-    T.innerHTML=`<span class="lbl">${past?'Revoir':'Aujourd\'hui'} · Jour ${view}</span><h2>${d.t}</h2><p class="subj">${d.s}</p><div class="msg">${d.p.map(p=>`<p>${p}</p>`).join('')}</div>${d.link?`<p><a class="lnk" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]} ↗</a></p>`:''}<div class="act"><b>Ton action · 5 minutes</b>${d.a}</div>${F[view]()}<div class="res" id="res"></div>${past?`<button class="done" type="button" id="back">Revenir au jour ${Math.min(day,30)}</button>`:`<button class="done" type="button" id="done">C'est fait</button>`}<p class="foot">Contenu pédagogique, pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.</p>`;
+  if(view>30){T.innerHTML=`<span class="lbl">Parcours terminé</span><h2>Récapitulatif${S.name?' · '+esc(S.name):''}</h2><p class="lead">Les 30 étapes sont réalisées. Votre épargne fonctionne désormais de façon automatique.</p><div class="recap"><span class="lbl">Âge de liberté estimé</span><div class="big num">${yam(freeAge(men()))}</div><dl><dt>Au départ</dt><dd>${yam(freeAge(0))}</dd><dt>Gain</dt><dd>${g>0?ym(g):'—'}</dd><dt>Épargne mensuelle</dt><dd>${eur(men())}</dd><dt>Profil</dt><dd>${PN[S.prof]||'—'}</dd></dl></div><button type="button" class="done ghost" id="share">Copier le résumé</button><p class="foot">Le point mensuel commence dans 30 jours.</p>`;
+    $('share').onclick=async()=>{try{await navigator.clipboard.writeText(g>0?`J'ai terminé le parcours Libre à : mon âge de liberté estimé avance de ${ym(g)}.`:`J'ai terminé le parcours Libre à : mon épargne est en place.`);$('share').textContent='Copié'}catch(e){}}}
+  else{const d=D[view-1],past=view<day,wk=W.find(([,a,b])=>view>=a&&view<=b)[0];
+    T.innerHTML=`<span class="lbl"><b>Étape ${view}</b> · ${wk}${past?' · déjà validée':''}</span><h2>${d.t}</h2><p class="lead">${d.s}</p><div class="sec"><h4>Pourquoi</h4>${d.p.map(p=>`<p>${p}</p>`).join('')}${d.link?`<p><a class="lnk" href="${d.link[0]}" target="_blank" rel="noopener">${d.link[1]} ↗</a></p>`:''}</div><div class="sec"><h4>À faire</h4><p class="todo">${d.a}</p>${F[view]()}<div class="res" id="res"></div></div>${past?`<button class="done ghost" type="button" id="back">Revenir à l'étape ${Math.min(day,30)}</button>`:`<button class="done" type="button" id="done">Valider l'étape</button>`}<p class="foot">Contenu pédagogique, ne constitue pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures.</p>`;
     feedback();
     if(past)$('back').onclick=()=>{view=Math.min(day,31);render();scrollTo({top:0,behavior:'smooth'})};
-    else $('done').onclick=()=>{const before=freeAge(0)-freeAge(men());day++;view=day;save();render();const after=freeAge(0)-freeAge(men());toast(after>before?`Ton soleil monte : <b>+${ym(after-before)}</b> de liberté`:`Jour ${day-1} validé. À demain !`);scrollTo({top:0,behavior:'smooth'})}}
-  $('pn').textContent=`${Math.min(day-1,30)} actions sur 30`;
-  $('weeks').innerHTML=W.map(([n,a,b])=>`<div class="wk"><span>${n}</span><div class="dots">${Array.from({length:b-a+1},(_,i)=>{const d=a+i;return `<button type="button" class="dot ${d<day?'ok':d===day?'now':''} ${d===view?'sel':''}" ${d<=day?'':'disabled'} data-d="${d}" aria-label="Jour ${d}${d<day?', revoir':''}">${d<day?'✓':d}</button>`}).join('')}</div></div>`).join('');
-  $('plan').classList.toggle('open',day>28);$('plan').querySelector('.tag').textContent=day>28?'Débloqué':'Jour 28';
-  $('month').classList.toggle('open',day>30);$('month').querySelector('.tag').textContent=day>30?'Dans 30 jours':'Après le jour 30';
+    else $('done').onclick=()=>{const before=freeAge(0)-freeAge(men());day++;view=day;save();render();const after=freeAge(0)-freeAge(men());toast(after>before?`Étape validée · âge de liberté avancé de <b>${ym(after-before)}</b>`:`Étape ${day-1} validée`);scrollTo({top:0,behavior:'smooth'})}}
+  $('pn').textContent=`${Math.min(day-1,30)} étapes validées sur 30`;
+  $('weeks').innerHTML=W.map(([n,a,b])=>`<div class="wk"><span>${n}</span><div class="dots">${Array.from({length:b-a+1},(_,i)=>{const d=a+i;return `<button type="button" class="dot ${d<day?'ok':d===day?'now':''} ${d===view?'sel':''}" ${d<=day?'':'disabled'} data-d="${d}" aria-label="Étape ${d}${d<day?', validée':''}">${d}</button>`}).join('')}</div></div>`).join('');
+  $('plan').classList.toggle('open',day>28);$('plan').querySelector('.tag').textContent=day>28?'Disponible':'Étape 28';
+  $('month').classList.toggle('open',day>30);$('month').querySelector('.tag').textContent=day>30?'Dans 30 jours':'Après l\'étape 30';
   top()}
-// ---- Saisie
 $('today').addEventListener('input',e=>{const t=e.target;
   if(t.dataset.c5){C5[t.dataset.c5]=+t.value||0;$('c5v').textContent=eur(C5.m);feedback();return}
   if(t.dataset.k){S[t.dataset.k]=t.type==='number'||t.type==='range'?(t.value===''?null:+t.value):t.value;
@@ -347,30 +340,25 @@ $('today').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT
 $('today').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b)return;S[b.dataset.sk]=b.dataset.v;save();[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));feedback();top()});
 let tt;function toast(h){const t=$('toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 $('weeks').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b||b.disabled)return;view=+b.dataset.d;render();$('today').scrollIntoView({behavior:'smooth',block:'start'})});
-// ---- Démo
-const EX={...clone(DEF),name:'Camille',dep:2100,cuts:[['Abonnement vidéo','14'],['Forfait mobile','12'],['Assurance auto','18']],men:300,liv:3000,has:{a:true,l:false,p:false},vamt:'200',flags:[1,1,1,1],errs:[0,1,0,0,1],q:['ret','n','lo'],quiz:'b',prof:'equilibre',open:[1,1,1,1,1],eamt:'300',rule:'Je ne vends pas, je continue mes versements',plus10:true,kids:'later',bilan:'2027-12-22'};
+const EX={...clone(DEF),name:'Camille',dep:2100,cuts:[['Abonnement vidéo','14'],['Forfait mobile','12'],['Assurance auto','18']],men:300,liv:3000,has:{a:true,l:false,p:false},vamt:'200',flags:[1,1,1,1],errs:[0,1,0,0,1],q:['ret','n','lo'],quiz:'b',prof:'equilibre',open:[1,1,1,1,1],eamt:'300',rule:'Je ne vends pas et je maintiens mes versements',plus10:true,kids:'later',bilan:'2027-12-22'};
 document.querySelector('.demo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const go=+b.dataset.go;
-  if(go===1){S=clone(DEF);day=1}else{S=clone(EX);if(go===15){Object.assign(S,{q:['','',''],quiz:'',prof:'',open:[0,0,0,0,0],eamt:'',rule:'',plus10:false,kids:'',bilan:''})}day=go===30?31:go}
+  if(go===1){S=clone(DEF);day=1}else{S=clone(EX);if(go===15)Object.assign(S,{q:['','',''],quiz:'',prof:'',open:[0,0,0,0,0],eamt:'',rule:'',plus10:false,kids:'',bilan:''});day=go===30?31:go}
   view=Math.min(day,31);save();render()});
-// ---- Coach IA
+// Assistant IA (disponible uniquement dans Claude)
 (async()=>{let sample=null;try{sample=await window.claude?.use("sample")}catch(e){}if(!sample)return;$('coach').hidden=false;
- const ctx=()=>{const a=freeAge(men()),base=freeAge(0);return `Données de l'utilisateur (euros, mensuel) : prénom ${S.name||'inconnu'}, âge ${S.age}, revenu net ${S.rev}, déjà épargné ${S.cap}, dépenses ${S.dep??'non renseignées'}, économies trouvées ${cutsTotal()}, épargne mensuelle ${men()}, crédits à plus de 5 % ${S.cred||0}, livrets disponibles ${S.liv||0}, profil ${S.prof||'pas encore choisi'}, retraite estimée ${S.pens??'non renseignée (hypothèse 60 % du revenu)'}. Âge de liberté calculé : ${Math.floor(a/12)} ans et ${a%12} mois (sans épargne : ${Math.floor(base/12)} ans). Jour du défi : ${Math.min(day,30)} sur 30${day<=30?`, thème du jour : « ${D[day-1].t} »`:' (défi terminé)'}.`};
- const RULES=`Tu es le coach du défi « Libre à », une application française qui aide les gens à épargner pour leur liberté financière. Tu tutoies, tu es chaleureux, concret et bref. Règles strictes : informations générales et pédagogiques uniquement ; jamais de produit, fonds, ETF, ISIN, banque ou courtier précis ; jamais de promesse de rendement ; si la question dépend d'une situation fiscale ou juridique précise, invite à consulter un conseiller agréé. Utilise les chiffres de l'utilisateur quand c'est utile. Écris en français, en texte simple sans markdown, sans titres ni listes à puces.`;
+ const ctx=()=>{const a=freeAge(men()),base=freeAge(0);return `Données de l'utilisateur (euros, mensuel) : âge ${S.age}, revenu net ${S.rev}, épargne actuelle ${S.cap}, dépenses ${S.dep??'non renseignées'}, économies identifiées ${cutsTotal()}, épargne mensuelle ${men()}, crédits à plus de 5 % ${S.cred||0}, livrets ${S.liv||0}, profil ${PN[S.prof]||'non choisi'}, retraite estimée ${S.pens??'non renseignée (hypothèse 60 % du revenu)'}. Âge de liberté estimé : ${Math.floor(a/12)} ans et ${a%12} mois (sans épargne : ${Math.floor(base/12)} ans). Étape ${Math.min(day,30)} sur 30${day<=30?`, thème : « ${D[day-1].t} »`:' (parcours terminé)'}.`};
+ const RULES=`Tu es l'assistant de « Libre à », un service français d'accompagnement à l'épargne de long terme. Tu vouvoies l'utilisateur. Ton ton est professionnel, clair et sobre, sans familiarité, sans exclamation ni emoji. Règles strictes : informations générales et pédagogiques uniquement ; jamais de produit, fonds, ETF, ISIN, banque ou courtier nommé ; jamais de promesse de rendement ; si la réponse dépend d'une situation fiscale ou juridique précise, recommande de consulter un conseiller agréé. Utilise les chiffres de l'utilisateur lorsque c'est pertinent. Réponds en français, en texte simple, sans markdown, sans titres ni listes.`;
  let ctrl=null;
- async function go(prompt,btn){ctrl?.abort();ctrl=new AbortController();const A=$('ans');A.textContent='Le coach réfléchit…';A.classList.add('wait');btn&&(btn.disabled=true);
+ async function go(prompt,btn){ctrl?.abort();ctrl=new AbortController();const A=$('ans');A.textContent='Réponse en cours…';A.classList.add('wait');btn&&(btn.disabled=true);
   try{const r=await sample(`${RULES}\n\n${ctx()}\n\n${prompt}`,{signal:ctrl.signal,modelTier:'default',onText:({text})=>{A.classList.remove('wait');A.textContent=text}});A.textContent=r.text;A.classList.remove('wait')}
-  catch(e){A.classList.remove('wait');if(e?.name==='AbortError')return;if(e?.code==='not_granted'){A.textContent='Le coach n\'est pas disponible ici.';}else if(e?.code==='rate_limited'){A.textContent='Le coach souffle un peu. Réessaie dans un moment.'}else A.textContent='Le coach n\'a pas pu répondre. Réessaie.'}
+  catch(e){A.classList.remove('wait');if(e?.name==='AbortError')return;A.textContent=e?.code==='not_granted'?'L\'assistant n\'est pas disponible ici.':e?.code==='rate_limited'?'L\'assistant est momentanément indisponible. Réessayez dans un instant.':'Une erreur est survenue. Réessayez.'}
   finally{btn&&(btn.disabled=false)}}
- $('tip').onclick=e=>go(`Donne-moi mon conseil du jour : 3 à 4 phrases maximum, liées au thème du jour et à mes chiffres. Termine par un encouragement court.`,e.currentTarget);
- $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;go(`Question de l'utilisateur : « ${q} ». Réponds en 5 phrases maximum.`,e.submitter);$('q').value=''};
- const CH=['C\'est quoi un PEA ?','Je dois rembourser ou épargner ?','Et si la bourse chute ?','Comment trouver 50 € de plus ?'];
- $('chips').innerHTML='';CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(`Question de l'utilisateur : « ${c} ». Réponds en 5 phrases maximum.`,b);$('chips').appendChild(b)});
+ $('tip').onclick=e=>go(`Donnez un conseil lié à l'étape du jour et à ses chiffres, en 3 phrases maximum.`,e.currentTarget);
+ $('ask').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;go(`Question de l'utilisateur : « ${q} ». Réponse en 5 phrases maximum.`,e.submitter);$('q').value=''};
+ ['Qu\'est-ce qu\'un PEA ?','Rembourser ou épargner ?','Que faire si les marchés baissent ?','Comment épargner 50 € de plus ?'].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(`Question de l'utilisateur : « ${c} ». Réponse en 5 phrases maximum.`,b);$('chips').appendChild(b)});
 })();
-
 render();
 }
 </script>
-
-
 </body>
 </html>
