@@ -279,7 +279,7 @@ footer li{margin:4px 0}
 </style>
 <footer><div class="wrap">
   <p><b style="font-family:Unbounded;color:#fff">Libre à</b> · outil pédagogique. <b>Les performances passées ne préjugent pas des performances futures.</b> Tous les placements présentés peuvent perdre de la valeur. Rien ici n'est un conseil en investissement.</p>
-  <p>Âge de liberté : estimation à partir de vos saisies et d'hypothèses simples : rendement réel de l'épargne de 3 %/an, revenu visé de 75 % de votre revenu actuel, pension publique estimée à 50 % de ce revenu dès 64 ans, capital consommé jusqu'à 90 ans. Machine à remonter le temps : versements capitalisés au rendement annuel moyen de chaque placement, constant, hors impôts et hors frais d'achat, de stockage ou de revente sauf mention. Périodes différentes selon les données.</p>
+  <p>Âge de liberté : estimation à partir de vos saisies et d'hypothèses simples : rendement réel de l'épargne de 3 %/an, revenu visé de 75 % de votre revenu actuel, pension publique estimée à 60 % de ce revenu dès 64 ans, capital consommé jusqu'à 90 ans. Machine à remonter le temps : versements capitalisés au rendement annuel moyen de chaque placement, constant, hors impôts et hors frais d'achat, de stockage ou de revente sauf mention. Périodes différentes selon les données.</p>
   <ul id="srcs"></ul>
   <p>Vos chiffres restent dans votre navigateur. Prototype : données indicatives à vérifier avant tout usage commercial.</p>
 </div></footer>
@@ -301,7 +301,7 @@ function sky(t){
 }
 $('stars').innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${(i*37.7)%100}%;top:${(i*53.3)%62}%;animation-delay:${(i%7)*-.5}s;transform:scale(${.5+(i%4)*.3})"></i>`).join('');
 // ---- Âge de liberté
-const H={r:0.03,target:0.75,pension:0.50,pAge:64,end:90};
+const H={r:0.03,target:0.75,pension:0.60,pAge:64,end:90};
 function freeAge(age,rev,cap,men){ // en mois, pour que chaque petit effort se voie
   const need=rev*H.target*12,pen=rev*H.pension*12,r=H.r,rm=(1+r)**(1/12);let c=cap;
   const N=Math.max(0,(H.pAge-age)*12);
