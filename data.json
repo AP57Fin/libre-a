@@ -1,0 +1,76 @@
+{
+ "generated_at": "2026-12-22 13:04 UTC",
+ "latest_market_date": "2026-12-21",
+ "assets": {
+  "sp": {
+   "name": "Actions US (S&P 500)",
+   "r": {
+    "5": 11.83,
+    "10": 14.16,
+    "20": 11.7
+   },
+   "as_of": {
+    "5": "2026-12-21",
+    "10": "2026-12-21",
+    "20": "2026-12-21"
+   },
+   "source": "ETF SPY, Alpha Vantage, converti en euros"
+  },
+  "world": {
+   "name": "Actions monde",
+   "r": {
+    "5": 10.83,
+    "10": 12.18,
+    "20": 9.1
+   },
+   "as_of": {
+    "5": "2026-12-21",
+    "10": "2026-12-21",
+    "20": "2025-12-31"
+   },
+   "source": "ETF URTH (MSCI World, depuis 2012), Alpha Vantage, converti en euros"
+  },
+  "btc": {
+   "name": "Crypto (Bitcoin)",
+   "r": {
+    "5": 0.57,
+    "10": 46.55,
+    "20": null
+   },
+   "as_of": {
+    "5": "2026-12-21",
+    "10": "2026-12-21",
+    "20": "2026-12-21"
+   },
+   "source": "clôtures de fin d'année en dollars, dernier cours en euros (Alpha Vantage)"
+  },
+  "la": {
+   "name": "Livret A",
+   "r": {
+    "5": 2.21,
+    "10": 1.43,
+    "20": 1.65
+   },
+   "as_of": {
+    "5": "2026",
+    "10": "2026",
+    "20": "2026"
+   },
+   "source": "taux moyens annuels"
+  },
+  "bund": {
+   "name": "Obligations d'État",
+   "r": {
+    "5": -1.4,
+    "10": -0.6,
+    "20": 3.13
+   },
+   "as_of": {
+    "5": "2025-12-31",
+    "10": "2025-12-31",
+    "20": "2025-12-31"
+   },
+   "source": "eb.rexx Government Germany (5 et 10 ans), Bloomberg Euro Government 10Y (20 ans)"
+  }
+ }
+}
