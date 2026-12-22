@@ -17,6 +17,14 @@ h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0 0 .4em
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.opts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+.pseg{display:flex;gap:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:18px;padding:4px}
+.pseg button{font:700 14px Inter;border:0;background:transparent;color:#fff;border-radius:14px;padding:8px 14px;min-height:48px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.pseg button small{font-weight:500;font-size:12px;opacity:.85}
+.pseg button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#0a2f2b}
+.nop{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.nop input{width:20px;height:20px;accent-color:#ff6a2b}
+.warn{font-size:13px;opacity:.85;max-width:34em;margin:6px auto 0}
 </style>
 </head>
 <body>
@@ -84,6 +92,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
           <div class="lab"><label for="men">Je mets de côté chaque mois</label><b id="menv">–</b></div>
           <input id="men" type="range" min="0" max="600" step="10" value="150">
           <div class="share"><button type="button" id="cp">Copier mon résultat</button><button type="button" id="reset">Et sans rien épargner ?</button></div>
+          <div class="opts">
+            <div class="pseg" id="pp" role="group" aria-label="Mon profil d'épargne"><button type="button" data-r="4" aria-pressed="false">Prudent<small>4 %/an</small></button><button type="button" data-r="6" aria-pressed="true">Équilibré<small>6 %/an</small></button><button type="button" data-r="7" aria-pressed="false">Dynamique<small>7 %/an</small></button></div>
+            <label class="nop"><input type="checkbox" id="nop"> Et si la retraite publique n'existait plus ?</label>
+          </div>
         </div>
       </form>
     </div>
@@ -279,7 +291,7 @@ footer li{margin:4px 0}
 </style>
 <footer><div class="wrap">
   <p><b style="font-family:Unbounded;color:#fff">Libre à</b> · outil pédagogique. <b>Les performances passées ne préjugent pas des performances futures.</b> Tous les placements présentés peuvent perdre de la valeur. Rien ici n'est un conseil en investissement.</p>
-  <p>Âge de liberté : estimation à partir de vos saisies et d'hypothèses simples : rendement réel de l'épargne de 3 %/an, revenu visé de 75 % de votre revenu actuel, pension publique estimée à 60 % de ce revenu dès 64 ans, capital consommé jusqu'à 90 ans. Machine à remonter le temps : versements capitalisés au rendement annuel moyen de chaque placement, constant, hors impôts et hors frais d'achat, de stockage ou de revente sauf mention. Périodes différentes selon les données.</p>
+  <p>Âge de liberté : estimation à partir de vos saisies et d'hypothèses simples : rendement de l'épargne selon le profil choisi (4, 6 ou 7 %/an avant inflation, en dessous des moyennes des 20 dernières années), inflation de 2 %/an appliquée aux besoins, aux versements et à la pension, revenu visé de 75 % de votre revenu actuel, pension publique estimée à 60 % de ce revenu dès 64 ans (0 % dans le scénario « sans retraite publique »), capital consommé jusqu'à 90 ans. Machine à remonter le temps : versements capitalisés au rendement annuel moyen de chaque placement, constant, hors impôts et hors frais d'achat, de stockage ou de revente sauf mention. Périodes différentes selon les données.</p>
   <ul id="srcs"></ul>
   <p>Vos chiffres restent dans votre navigateur. Prototype : données indicatives à vérifier avant tout usage commercial.</p>
 </div></footer>
@@ -301,9 +313,10 @@ function sky(t){
 }
 $('stars').innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${(i*37.7)%100}%;top:${(i*53.3)%62}%;animation-delay:${(i%7)*-.5}s;transform:scale(${.5+(i%4)*.3})"></i>`).join('');
 // ---- Âge de liberté
-const H={r:0.03,target:0.75,pension:0.60,pAge:64,end:90};
+const INF=0.02,H={nom:0.06,r:1.06/1.02-1,target:0.75,pension:0.60,pAge:64,end:90};let NOP=false;
+function setR(n){H.nom=n;H.r=(1+n)/(1+INF)-1}
 function freeAge(age,rev,cap,men){ // en mois, pour que chaque petit effort se voie
-  const need=rev*H.target*12,pen=rev*H.pension*12,r=H.r,rm=(1+r)**(1/12);let c=cap;
+  const need=rev*H.target*12,pen=NOP?0:rev*H.pension*12,r=H.r,rm=(1+r)**(1/12);let c=cap;
   const N=Math.max(0,(H.pAge-age)*12);
   for(let m=0;m<N;m++){const a=age+m/12;let pv=0;
     for(let y=0;a+y<H.end;y++)pv+=(a+y<H.pAge?need:Math.max(0,need-pen))/(1+r)**y;
@@ -318,9 +331,11 @@ function calc(){
   $('menv').textContent=eur(men);
   const a=freeAge(age,rev,cap,men),base=freeAge(age,rev,cap,0),plus=freeAge(age,rev,cap,men+50),g=base-a,bo=bonus(age,cap,men);
   $('out').innerHTML=Math.floor(a/12)+(a%12?`<small style="font-size:.28em;margin-left:.15em">et ${a%12} mois</small>`:'');
-  $('was').innerHTML=g>0?`Sans épargne : ${Math.floor(base/12)} ans. Vous gagnez <b>${ym(g)} de liberté</b>`:(men>0?`À ${Math.floor(base/12)} ans : <b>+${eur(bo)} par mois</b> en plus de votre pension`:`Sans épargne, vous dépendez de l'âge fixé par l'État`);
+  const shortfall=NOP&&g<=0;
+  document.querySelector('.agecap').textContent=shortfall?'ans, et même là, il vous manquerait de quoi vivre':'ans : l\'âge où vous pourriez être libre';
+  $('was').innerHTML=shortfall?`Sans retraite publique, à ${H.pAge} ans votre épargne vous verserait <b>${eur(bo)} par mois</b> sur les ${eur(rev*H.target)} nécessaires.<span class="warn" style="display:block">Scénario extrême pour tester votre plan, pas une prévision.</span>`:g>0?`Sans épargne : ${Math.floor(base/12)} ans. Vous gagnez <b>${ym(g)} de liberté</b>`:(men>0?`À ${Math.floor(base/12)} ans : <b>+${eur(bo)} par mois</b> en plus de votre pension`:`Sans épargne, vous dépendez de l'âge fixé par l'État`);
   // le ciel : chaque euro compte, 300 €/mois suffisent pour voir le soleil se lever
-  sky(Math.min(1,men/300)*0.7+Math.min(1,g/60)*0.3);
+  sky(shortfall?Math.min(.34,bo/(rev*H.target||1)*0.5):Math.min(1,men/300)*0.7+Math.min(1,g/60)*0.3);
   last={a:Math.floor(a/12),g};
   const gp=a-plus;
   $('fg').innerHTML=[
@@ -384,6 +399,8 @@ $('mk').innerHTML=MK.map(([n,v,c])=>`<div class="mr"><span>${n}</span><div class
 // ---- Événements
 document.addEventListener('input',e=>{if(e.target.closest('#f'))calc();if(e.target.closest('#g')){mach();profs()}});
 ['f','g'].forEach(i=>$(i).addEventListener('submit',e=>e.preventDefault()));
+$('pp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setR(+b.dataset.r/100);[...$('pp').children].forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+$('nop').addEventListener('change',e=>{NOP=e.target.checked;calc()});
 $('reset').addEventListener('click',()=>{$('men').value=0;calc()});
 $('cp').addEventListener('click',async()=>{const t=last?`Je pourrais être libre à ${last.a} ans${last.g>0?`, ${ym(last.g)} plus tôt grâce à mon épargne`:''}. Et vous ?`:'';try{await navigator.clipboard.writeText(t);$('cp').textContent='Copié !'}catch(e){$('cp').textContent=t}});
 $('buy').addEventListener('click',()=>{$('msg').textContent='Le défi ouvre très bientôt. Laissez votre e-mail pour faire partie des premiers.';$('mail').style.display='flex';$('em').focus()});
