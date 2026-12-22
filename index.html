@@ -82,7 +82,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
         </div>
         <div class="slide">
           <div class="lab"><label for="men">Je mets de côté chaque mois</label><b id="menv">–</b></div>
-          <input id="men" type="range" min="0" max="1500" step="25" value="500">
+          <input id="men" type="range" min="0" max="600" step="10" value="150">
           <div class="share"><button type="button" id="cp">Copier mon résultat</button><button type="button" id="reset">Et sans rien épargner ?</button></div>
         </div>
       </form>
@@ -270,22 +270,31 @@ function sky(t){
 $('stars').innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${(i*37.7)%100}%;top:${(i*53.3)%62}%;animation-delay:${(i%7)*-.5}s;transform:scale(${.5+(i%4)*.3})"></i>`).join('');
 // ---- Âge de liberté
 const H={r:0.03,target:0.75,pension:0.50,pAge:64,end:90};
-function freeAge(age,rev,cap,men){const need=rev*H.target*12,pen=rev*H.pension*12,r=H.r;let c=cap;for(let a=age;a<H.pAge;a++){let pv=0;for(let y=a;y<H.end;y++)pv+=(y<H.pAge?need:Math.max(0,need-pen))/(1+r)**(y-a);if(c>=pv)return a;c=c*(1+r)+men*12}return H.pAge}
+function freeAge(age,rev,cap,men){ // en mois, pour que chaque petit effort se voie
+  const need=rev*H.target*12,pen=rev*H.pension*12,r=H.r,rm=(1+r)**(1/12);let c=cap;
+  const N=Math.max(0,(H.pAge-age)*12);
+  for(let m=0;m<N;m++){const a=age+m/12;let pv=0;
+    for(let y=0;a+y<H.end;y++)pv+=(a+y<H.pAge?need:Math.max(0,need-pen))/(1+r)**y;
+    if(c>=pv)return age*12+m; c=c*rm+men}
+  return H.pAge*12;
+}
+const ym=m=>{const y=Math.floor(m/12),mo=m%12;return y?`${y} an${y>1?'s':''}${mo?` et ${mo} mois`:''}`:`${mo} mois`};
 function bonus(age,cap,men){let c=cap;for(let a=age;a<H.pAge;a++)c=c*(1+H.r)+men*12;const n=H.end-H.pAge;return c*H.r/(1-(1+H.r)**-n)/12}
 let last=null;
 function calc(){
   const age=+$('age').value||30,rev=+$('rev').value||0,cap=+$('cap').value||0,men=+$('men').value;
   $('menv').textContent=eur(men);
-  const a=freeAge(age,rev,cap,men),base=freeAge(age,rev,cap,0),plus=freeAge(age,rev,cap,men+100),g=base-a,bo=bonus(age,cap,men);
-  $('out').textContent=a;
-  $('was').innerHTML=g>0?`Sans épargne : ${base} ans. Vous gagnez <b>${g} an${g>1?'s':''} de liberté</b>`:(men>0?`À ${base} ans : <b>+${eur(bo)} par mois</b> en plus de votre pension`:`Sans épargne, vous dépendez de l'âge fixé par l'État`);
-  // le ciel : nuit -> aube -> plein soleil, selon l'effort d'épargne et les années gagnées
-  sky(Math.min(1,men/900)*0.55+Math.min(1,g/10)*0.45);
-  last={a,g};
+  const a=freeAge(age,rev,cap,men),base=freeAge(age,rev,cap,0),plus=freeAge(age,rev,cap,men+50),g=base-a,bo=bonus(age,cap,men);
+  $('out').innerHTML=Math.floor(a/12)+(a%12?`<small style="font-size:.28em;margin-left:.15em">et ${a%12} mois</small>`:'');
+  $('was').innerHTML=g>0?`Sans épargne : ${Math.floor(base/12)} ans. Vous gagnez <b>${ym(g)} de liberté</b>`:(men>0?`À ${Math.floor(base/12)} ans : <b>+${eur(bo)} par mois</b> en plus de votre pension`:`Sans épargne, vous dépendez de l'âge fixé par l'État`);
+  // le ciel : chaque euro compte, 300 €/mois suffisent pour voir le soleil se lever
+  sky(Math.min(1,men/300)*0.7+Math.min(1,g/60)*0.3);
+  last={a:Math.floor(a/12),g};
+  const gp=a-plus;
   $('fg').innerHTML=[
-   g>0?[`${g} an${g>1?'s':''}`,`de liberté gagnés avec ${eur(men)} par mois.`]:[`+${eur(bo)}`,`par mois à la retraite avec ${eur(men)} épargnés chaque mois.`],
-   [a-plus>0?`${a-plus} an${a-plus>1?'s':''}`:'+'+eur(bonus(age,cap,men+100)-bo),a-plus>0?`de plus avec seulement 100 € de plus par mois.`:`par mois en plus avec 100 € de plus épargnés.`],
-   [`${Math.max(0,a-age)} ans`,`avant votre liberté. Chaque année d'avance donne plus de temps à votre argent.`]
+   g>0?[ym(g),`de liberté gagnés avec ${eur(men)} par mois.`]:[`+${eur(bo)}`,`par mois à la retraite avec ${eur(men)} épargnés chaque mois.`],
+   gp>0?[ym(gp),`de plus avec seulement 50 € de plus par mois.`]:['+'+eur(bonus(age,cap,men+50)-bo),`par mois en plus avec 50 € de plus épargnés.`],
+   [`${Math.max(0,Math.ceil((a-age*12)/12))} ans`,`avant votre liberté. Chaque année d'avance donne plus de temps à votre argent.`]
   ].map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
 }
 // ---- Machine à remonter le temps
@@ -347,7 +356,7 @@ $('mk').innerHTML=MK.map(([n,v,c])=>`<div class="mr"><span>${n}</span><div class
 document.addEventListener('input',e=>{if(e.target.closest('#f'))calc();if(e.target.closest('#g')){mach();profs()}});
 ['f','g'].forEach(i=>$(i).addEventListener('submit',e=>e.preventDefault()));
 $('reset').addEventListener('click',()=>{$('men').value=0;calc()});
-$('cp').addEventListener('click',async()=>{const t=last?`Je pourrais être libre à ${last.a} ans${last.g>0?`, ${last.g} an${last.g>1?'s':''} plus tôt grâce à mon épargne`:''}. Et vous ?`:'';try{await navigator.clipboard.writeText(t);$('cp').textContent='Copié !'}catch(e){$('cp').textContent=t}});
+$('cp').addEventListener('click',async()=>{const t=last?`Je pourrais être libre à ${last.a} ans${last.g>0?`, ${ym(last.g)} plus tôt grâce à mon épargne`:''}. Et vous ?`:'';try{await navigator.clipboard.writeText(t);$('cp').textContent='Copié !'}catch(e){$('cp').textContent=t}});
 $('buy').addEventListener('click',()=>{$('msg').textContent='Le plan ouvre très bientôt. Laissez votre e-mail pour être prévenu en premier.';$('mail').style.display='flex';$('em').focus()});
 $('mail').addEventListener('submit',e=>{e.preventDefault();if(!$('ok').checked){$('msg').textContent='Cochez la case pour qu\'on puisse vous prévenir.';return}$('msg').textContent='Merci, vous serez prévenu à l\'ouverture.';$('mail').reset();$('mail').style.display='none'});
 calc();mach();profs();loadData();
